@@ -43,9 +43,9 @@ export function useDraggable(start = { x: 0, y: 0 }) {
   const onPointerDown = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
       try {
-        (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+        e.currentTarget.setPointerCapture(e.pointerId);
       } catch {}
-      measure(e.currentTarget as HTMLElement, pos);
+      measure(e.currentTarget, pos);
       offset.current = { x: e.clientX - pos.x, y: e.clientY - pos.y };
       setDragging(true);
     },
@@ -69,7 +69,7 @@ export function useDraggable(start = { x: 0, y: 0 }) {
       const d = map[e.key];
       if (!d) return;
       e.preventDefault();
-      measure(e.currentTarget as HTMLElement, pos);
+      measure(e.currentTarget, pos);
       setPos(clamp({ x: pos.x + d[0], y: pos.y + d[1] }));
     },
     [pos, measure, clamp]

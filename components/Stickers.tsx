@@ -252,7 +252,7 @@ export default function Stickers({ files }: { files: StickerFile[] }) {
           />
         </div>
       ))}
-        <button className="stickerreset" onClick={() => setItems(initial.current)}>
+        <button type="button" className="stickerreset" onClick={() => setItems(initial.current)}>
           reset layout
         </button>
       </div>
