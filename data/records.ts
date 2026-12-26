@@ -251,21 +251,6 @@ export const applications: Application[] = [
           "Built encrypted wallet messaging and group chat over XMTP. Fixed a production crash caused by recursive logging and a stream leak caused by duplicate messaging clients.",
       },
       {
-        id: "brent-no2-forecasting",
-        name: "Brent air quality forecasting",
-        repo: "https://github.com/IbdotBoss/brent-no2-forecasting",
-        fields: { state: "Final project", stack: "Python · LightGBM", year: "2026" },
-        problem: "Forecast hourly nitrogen dioxide (NO2) levels up to 24 hours ahead at four monitoring stations in Brent.",
-        built: "Tested eight models against three baselines. On held-out November readings from the three stations with enough data, LightGBM lowered mean 24-hour forecast error (RMSE) by 23.7% versus carrying forward the last reading.",
-      },
-      {
-        id: "sensore",
-        name: "Sensore",
-        fields: { state: "Team project", stack: "C# · ASP.NET Core MVC", year: "2025" },
-        problem: "Built the clinician interface for a pressure-monitoring prototype in a team of four.",
-        built: "Implemented threaded messaging between clinicians and patients, limited clinicians to their assigned patients’ records, and reviewed the team’s code before submission.",
-      },
-      {
         id: "nansta",
         name: "nansta",
         href: "https://nansta-next.vercel.app/",
