@@ -39,6 +39,7 @@ export const about = {
   name: "About",
   lines: [
     "Let’s tinker and figure things out. I do my best work alongside others, whether I’m untangling a tricky problem or building something from scratch.",
+    "I build web apps and ServiceNow integrations. For my final-year project, I used machine learning to forecast nitrogen dioxide levels in Brent.",
   ],
   caution: "This user is not a fan of good enough.",
 };
@@ -198,7 +199,7 @@ export const applications: Application[] = [
       {
         id: "sk-languages",
         name: "Languages",
-        fields: { value: "JavaScript, TypeScript, Python, Java" },
+        fields: { value: "JavaScript, TypeScript, Python, C#, Java" },
       },
       {
         id: "sk-frontend",
@@ -208,12 +209,17 @@ export const applications: Application[] = [
       {
         id: "sk-backend",
         name: "Backend",
-        fields: { value: "Node.js, Express, Flask" },
+        fields: { value: "REST APIs with Node.js, Express and Flask. Web apps with ASP.NET Core MVC." },
       },
       {
         id: "sk-data",
         name: "Data",
         fields: { value: "PostgreSQL, MongoDB, SQLite, advanced Excel" },
+      },
+      {
+        id: "sk-forecasting",
+        name: "Machine learning",
+        fields: { value: "Python, pandas, LightGBM and time-series evaluation against baselines" },
       },
       {
         id: "sk-tools",
@@ -232,6 +238,55 @@ export const applications: Application[] = [
       { key: "year", label: "Year", width: "10%" },
     ],
     records: [
+      {
+        id: "wallet-talk",
+        onCv: true,
+        name: "Wallet Talk",
+        href: "https://wallet-talk.vercel.app/",
+        repo: "https://github.com/IbdotBoss/wallet-talk",
+        shot: "wallet-talk",
+        fields: { state: "shipped", stack: "Next.js · TypeScript · XMTP", year: "2026" },
+        brief: "Built wallet-to-wallet messaging and group chat with end-to-end encryption over XMTP. Fixed a production crash caused by recursive logging and a stream leak caused by duplicate messaging clients.",
+        built:
+          "Built encrypted wallet messaging and group chat over XMTP. Fixed a production crash caused by recursive logging and a stream leak caused by duplicate messaging clients.",
+      },
+      {
+        id: "brent-no2-forecasting",
+        name: "Brent air quality forecasting",
+        repo: "https://github.com/IbdotBoss/brent-no2-forecasting",
+        fields: { state: "Final project", stack: "Python · LightGBM", year: "2026" },
+        problem: "Forecast hourly nitrogen dioxide (NO2) levels up to 24 hours ahead at four monitoring stations in Brent.",
+        built: "Tested eight models against three baselines. On held-out November readings from three stations, LightGBM lowered mean 24-hour forecast error (RMSE) by 23.7% versus carrying forward the last reading.",
+      },
+      {
+        id: "sensore",
+        name: "Sensore",
+        fields: { state: "Team project", stack: "C# · ASP.NET Core MVC", year: "2025" },
+        problem: "Built the clinician interface for a pressure-monitoring prototype in a team of four.",
+        built: "Implemented threaded messaging between clinicians and patients, limited clinicians to their assigned patients’ records, and reviewed the team’s code before submission.",
+      },
+      {
+        id: "nansta",
+        name: "nansta",
+        href: "https://nansta-next.vercel.app/",
+        repo: "https://github.com/IbdotBoss/nansta",
+        shot: "nansta",
+        fields: { state: "shipped", stack: "Next.js · Python · Flask", year: "2026" },
+        problem: "Built a dashboard for comparing DeFi holdings and token accumulation across chains.",
+        built:
+          "Connected the Next.js dashboard to the Python report generator through a TypeScript API route.",
+      },
+      {
+        id: "lunar-shift",
+        name: "Lunar Shift",
+        href: "https://lunar-shift.vercel.app/",
+        repo: "https://github.com/IbdotBoss/lunar-shift",
+        shot: "lunar-shift",
+        fields: { state: "shipped", stack: "Next.js · React · satori", year: "2026" },
+        problem: "Converts a Gregorian birthday to its Hijri date.",
+        built:
+          "Replaced 4,000 calendar calls on load with a cached lookup by year. Rebuilt the date picker in three steps after older users struggled with the original.",
+      },
       {
         id: "servicenow-jobs-digest",
         onCv: true,
@@ -266,40 +321,6 @@ export const applications: Application[] = [
         problem: "Mass applying produces a hundred weak applications. The bottleneck is evidence, not volume.",
         built:
           "One job listing and one verified profile become one defensible application package. Every claim traces to something in the profile or it does not ship.",
-      },
-      {
-        id: "wallet-talk",
-        onCv: true,
-        name: "Wallet Talk",
-        href: "https://wallet-talk.vercel.app/",
-        repo: "https://github.com/IbdotBoss/wallet-talk",
-        shot: "wallet-talk",
-        fields: { state: "shipped", stack: "Next.js · XMTP · Privy", year: "2026" },
-        problem: "End-to-end encrypted wallet-to-wallet messaging, with no database and no server-held history.",
-        built:
-          "Peer to peer over XMTP with network-level history sync. Traced a P0 crash to infinite recursion in a custom logger after minification renamed the object, and fixed a stream leak creating a client per session. 39 passing unit tests.",
-      },
-      {
-        id: "nansta",
-        name: "Nansta",
-        href: "https://nansta-next.vercel.app/",
-        repo: "https://github.com/IbdotBoss/nansta",
-        shot: "nansta",
-        fields: { state: "shipped", stack: "Next.js · Python · Flask", year: "2026" },
-        problem: "Wanted to understand how capital actually moves across chains.",
-        built:
-          "DeFi analytics across Ethereum, Solana, Base and Arbitrum via the Nansen API. A three-phase pipeline with a custom client that handles each endpoint’s quirks, plus weekly reports delivered to Discord.",
-      },
-      {
-        id: "lunar-shift",
-        name: "Lunar Shift",
-        href: "https://lunar-shift.vercel.app/",
-        repo: "https://github.com/IbdotBoss/lunar-shift",
-        shot: "lunar-shift",
-        fields: { state: "shipped", stack: "Next.js · satori", year: "2026" },
-        problem: "Converting Gregorian birthdays to Hijri dates, fast enough to feel instant.",
-        built:
-          "Cut 4,000 Intl calls on mount to a cached per-year lookup. Rebuilt the date picker in three stages after the standard one proved unusable for older users.",
       },
       {
         id: "faja",

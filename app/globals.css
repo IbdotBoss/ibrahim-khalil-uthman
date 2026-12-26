@@ -459,12 +459,32 @@ button.chev::after {
 }
 
 .hello {
-  font-size: 80px;
-  line-height: 1.02;
-  font-weight: 700;
-  letter-spacing: -0.035em;
+  font-size: clamp(42px, 5vw, 56px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   margin: 0;
+}
+
+.aboutlinks {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+  margin-bottom: 12px;
+}
+
+.aboutlinks a:focus-visible {
+  outline-color: currentColor;
+}
+
+.aboutlinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .abouttext {
@@ -618,15 +638,14 @@ a.recname:hover {
   color: var(--muted);
 }
 
-/* Evidence: the screenshot and where it goes. 860px matches the form grid, so
-   the widest thing on a record is one number rather than two. */
+/* Keep screenshots compact so the next record stays easy to reach. */
 .evidence {
-  max-width: 100%;
   margin-top: 12px;
 }
 
 .shot {
   display: block;
+  max-width: 440px;
   border: 1px solid var(--line);
   line-height: 0;
 }
@@ -648,19 +667,23 @@ a.shot:focus-visible {
 
 /* Separate, labelled links, because they go to separate places. An image that
    silently means something different from the title next to it is a guess. */
+.projectstack {
+  display: none;
+}
+
 .projlinks {
   display: flex;
   gap: 20px;
-  margin: 10px 0 0;
 }
 
 .projlinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   font-size: 14px;
   color: var(--link);
-}
-
-.projlinks a:hover {
-  text-decoration: underline;
 }
 
 .noresults {
@@ -840,7 +863,7 @@ a.shot:focus-visible {
   }
 
   .hello {
-    font-size: 42px;
+    font-size: 36px;
   }
 
   .nameplatetilt img {
@@ -849,6 +872,15 @@ a.shot:focus-visible {
 
   .hidemobile {
     display: none;
+  }
+
+  .shot {
+    max-width: 280px;
+  }
+
+  .detail .projectstack {
+    display: block;
+    color: var(--muted);
   }
 
   /* One rule, and no negative margin: .main has no horizontal padding at this

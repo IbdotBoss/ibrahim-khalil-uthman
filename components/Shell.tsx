@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { applications, about, profile, type Rec } from "@/data/records";
+import { applications, about, profile, type Application, type Rec } from "@/data/records";
 import Clock from "./Clock";
 import Stickers, { type StickerFile } from "./Stickers";
 import Bismillah from "./Bismillah";
@@ -13,10 +13,11 @@ export type Shot = { src: string; width: number; height: number };
 
 const FAVE_KEY = "uthman-site:favourites";
 
-function matches(query: string, r: Rec, appName: string) {
+function matches(query: string, r: Rec, app: Application) {
   if (!query) return true;
   const q = query.toLowerCase();
-  const haystack = [r.name, appName, ...Object.values(r.fields)].join(" ").toLowerCase();
+  const projectDetail = app.id === "projects" ? [r.brief ?? r.problem, r.brief ? undefined : r.built] : [];
+  const haystack = [r.name, app.name, ...Object.values(r.fields), ...projectDetail].join(" ").toLowerCase();
   return haystack.includes(q);
 }
 
@@ -85,7 +86,7 @@ export default function Shell({
   const filtered = useMemo(
     () =>
       applications
-        .map((app) => ({ ...app, records: app.records.filter((r) => matches(query, r, app.name)) }))
+        .map((app) => ({ ...app, records: app.records.filter((r) => matches(query, r, app)) }))
         .filter((app) => app.records.length > 0),
     [query]
   );
@@ -139,7 +140,7 @@ export default function Shell({
   );
 
   const favedMatches = useMemo(
-    () => favedRecords.filter(({ r, app }) => matches(query, r, app.name)),
+    () => favedRecords.filter(({ r, app }) => matches(query, r, app)),
     [favedRecords, query]
   );
 
@@ -299,6 +300,13 @@ export default function Shell({
                   {line}
                 </p>
               ))}
+              {!query && (
+                <nav className="aboutlinks" aria-label="Portfolio shortcuts">
+                  <a href="#app-projects">View projects</a>
+                  <a href="#app-skills">Technical skills</a>
+                  <a href="#app-contact">Contact</a>
+                </nav>
+              )}
               <div className="stickerstage">
                 <Stickers files={stickers} />
                 <Disclaimer text={about.caution} />
@@ -419,11 +427,28 @@ export default function Shell({
                                     {r.built && <p>{r.built}</p>}
                                   </>
                                 )}
+                                {app.id === "projects" && (
+                                  <p className="projectstack">{r.fields.stack}</p>
+                                )}
                                 {(() => {
                                   const shot = r.shot ? shots[r.shot] : undefined;
                                   if (!shot && !r.href && !r.repo) return null;
                                   return (
                                     <div className="evidence">
+                                      {(r.href || r.repo) && (
+                                        <p className="projlinks">
+                                          {r.href && (
+                                            <a href={r.href} aria-label={`${r.name} live site`} target="_blank" rel="noreferrer">
+                                              Live site
+                                            </a>
+                                          )}
+                                          {r.repo && (
+                                            <a href={r.repo} aria-label={`${r.name} source on GitHub`} target="_blank" rel="noreferrer">
+                                              GitHub
+                                            </a>
+                                          )}
+                                        </p>
+                                      )}
                                       {shot &&
                                         (r.href ? (
                                           <a className="shot" href={r.href} target="_blank" rel="noreferrer">
@@ -450,20 +475,6 @@ export default function Shell({
                                             />
                                           </span>
                                         ))}
-                                      {(r.href || r.repo) && (
-                                        <p className="projlinks">
-                                          {r.href && (
-                                            <a href={r.href} target="_blank" rel="noreferrer">
-                                              Live site
-                                            </a>
-                                          )}
-                                          {r.repo && (
-                                            <a href={r.repo} target="_blank" rel="noreferrer">
-                                              Source
-                                            </a>
-                                          )}
-                                        </p>
-                                      )}
                                     </div>
                                   );
                                 })()}

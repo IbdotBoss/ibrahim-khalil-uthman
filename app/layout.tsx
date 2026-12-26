@@ -14,7 +14,7 @@ const lato = Lato({
 // the CV all still say the name a recruiter is searching for.
 const TITLE = "Mr. Faaja";
 const NAME = "Ibrahim Uthman";
-const DESCRIPTION = "ServiceNow Developer. Problem solver. Always learning.";
+const DESCRIPTION = "Ibrahim Uthman is a ServiceNow developer who builds web apps and has used machine learning to forecast nitrogen dioxide levels in Brent.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
