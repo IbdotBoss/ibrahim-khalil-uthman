@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Dela_Gothic_One, Schibsted_Grotesk } from "next/font/google";
-import { SITE } from "./site";
+import { IS_REAL_SITE, SITE } from "./site";
 import "./globals.css";
 
 const shout = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-shout", display: "swap" });
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/" },
+  // A design on trial must not compete with the real site in search.
+  robots: IS_REAL_SITE ? undefined : { index: false, follow: false },
   openGraph: {
     type: "website",
     url: "/",
