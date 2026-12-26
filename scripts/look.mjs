@@ -18,7 +18,7 @@ const server = createServer((request, response) => {
   response.writeHead(file ? 200 : 404, { "content-type": types[extname(file ?? "")] ?? "application/octet-stream", "cache-control": "max-age=600" });
   if (file) createReadStream(file).pipe(response); else response.end();
 });
-await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
+await new Promise((ready) => { server.listen(0, "127.0.0.1", ready); });
 const site = `http://127.0.0.1:${server.address().port}`;
 
 const pages = readdirSync(out, { recursive: true }).map((f) => `/${String(f).replaceAll("\\", "/")}`)
@@ -36,15 +36,15 @@ async function visit(address, name, size) {
   await page.goto(site + address, { waitUntil: "load" });
   // Scroll to the end so that images further down load too.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((next) => setTimeout(next, 30)); }
+    for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((next) => { setTimeout(next, 30); }); }
     scrollTo(0, 0);
   });
   await page.waitForLoadState("networkidle");
   const seen = await page.evaluate(() => ({
     wider: document.documentElement.scrollWidth - document.documentElement.clientWidth,
     heading: document.querySelectorAll("h1").length,
-    blank: [...document.images].filter((image) => image.complete && !image.naturalWidth).map((image) => image.getAttribute("src")),
-    links: [...document.querySelectorAll("a[href^='/'], a[href^='#']")].filter((a) => a.checkVisibility({ visibilityProperty: true })).map((a) => a.getAttribute("href")),
+    blank: [...document.images].values().filter((image) => image.complete && !image.naturalWidth).map((image) => image.getAttribute("src")).toArray(),
+    links: [...document.querySelectorAll("a[href^='/'], a[href^='#']")].values().filter((a) => a.checkVisibility({ visibilityProperty: true })).map((a) => a.getAttribute("href")).toArray(),
   }));
   if (seen.wider > 0) report(`runs ${seen.wider}px off the side`);
   if (seen.heading !== 1) report(`has ${seen.heading} main headings`);
@@ -62,7 +62,7 @@ async function click({ page, report, links }, address) {
     try {
       const link = page.locator(`a[href="${href}"]:visible`).first(), box = await link.boundingBox();
       // A skip link sits off the screen until someone reaches it with the keyboard.
-      if (box.y + box.height <= 0 || box.x + box.width <= 0 || box.x >= page.viewportSize().width) await link.press("Enter"); else await link.click({ timeout: 5000 });
+      if (box.y + box.height <= 0 || box.x + box.width <= 0) await link.press("Enter"); else await link.click({ timeout: 5000 });
       if (target) await page.waitForURL(site + href, { timeout: 5000 });
       if (place) await page.waitForFunction((id) => { const box = document.getElementById(id)?.getBoundingClientRect(); return box ? box.top < innerHeight && box.bottom >= 0 : id === "top" && scrollY === 0; }, place, { timeout: 5000 });
     } catch { report(`clicking ${href} does not get there`); }
