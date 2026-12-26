@@ -39,7 +39,7 @@ export const about = {
   name: "About",
   lines: [
     "Let’s tinker and figure things out. I do my best work alongside others, whether I’m untangling a tricky problem or building something from scratch.",
-    "I build web apps and ServiceNow integrations. For my final-year project, I used machine learning to forecast nitrogen dioxide levels in Brent.",
+    "I build web apps and ServiceNow integrations.",
   ],
   caution: "This user is not a fan of good enough.",
 };

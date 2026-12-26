@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${SITE}/`, changeFrequency: "monthly", priority: 1 },
     { url: `${SITE}/cv`, changeFrequency: "monthly", priority: 0.8 },
-    ...(published.length > 0 ? [{ url: `${SITE}/writing`, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
-    ...published.map((p) => ({ url: `${SITE}/writing/${p.slug}`, lastModified: p.date })),
+    ...(published.length > 0 ? [{ url: `${SITE}/blog`, changeFrequency: "weekly" as const, priority: 0.8 }] : []),
+    ...published.map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: p.date })),
   ];
 }

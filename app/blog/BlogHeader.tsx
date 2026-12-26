@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { profile } from "@/data/records";
 
-export default function WritingHeader() {
+export default function BlogHeader() {
   const { name, greenIndex: g } = profile;
   return (
     <>
@@ -15,8 +15,8 @@ export default function WritingHeader() {
           {name.slice(g + 1)}
         </Link>
         <nav aria-label="Site">
-          <Link className="pill" href="/writing">
-            Writing
+          <Link className="pill" href="/blog">
+            Blog
           </Link>
         </nav>
       </header>

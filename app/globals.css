@@ -1170,3 +1170,31 @@ a.shot:focus-visible {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.aboutlinks {
+  align-items: center;
+}
+
+.aboutlinks a.bloglink {
+  text-decoration: none;
+  border: 0;
+  transform: rotate(-4deg);
+}
+
+.bloglink img {
+  display: block;
+  width: 104px;
+  height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .aboutlinks a.bloglink:hover {
+    animation: blog-wiggle 420ms ease-in-out;
+  }
+}
+
+@keyframes blog-wiggle {
+  0%, 100% { transform: rotate(-4deg); }
+  35% { transform: rotate(6deg) scale(1.08); }
+  70% { transform: rotate(-9deg) scale(1.08); }
+}

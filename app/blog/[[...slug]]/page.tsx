@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { longDate, posts, type Post } from "@/lib/writing";
-import WritingHeader from "../WritingHeader";
-import "../writing.css";
+import BlogHeader from "../BlogHeader";
+import "../blog.css";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -22,8 +22,8 @@ const find = (slug?: string[]) => (slug?.length === 1 ? posts().find((p) => p.sl
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = find(slug);
-  const url = post ? `/writing/${post.slug}` : "/writing";
-  const title = post?.title ?? "Writing";
+  const url = post ? `/blog/${post.slug}` : "/blog";
+  const title = post?.title ?? "Blog";
   const description = post?.summary ?? DESCRIPTION;
   return {
     title: `${title} · Ibrahim Uthman`,
@@ -41,12 +41,13 @@ function List() {
   const all = posts();
   return (
     <main className="wmain" id="main">
-      <h1 className="wtitle">Writing</h1>
+      <h1 className="wtitle">Blog</h1>
+      {all.length === 0 && <p>Nothing here yet. The first post is still a draft.</p>}
       <ul className="wlist">
         {all.map((p) => (
           <li key={p.slug}>
             <h2>
-              <Link href={`/writing/${p.slug}`}>{p.title}</Link>
+              <Link href={`/blog/${p.slug}`}>{p.title}</Link>
               {p.draft && <span className="wdraft">Draft</span>}
             </h2>
             <p>{p.summary}</p>
@@ -75,19 +76,18 @@ function Article({ post }: { post: Post }) {
         <div className="wbody" dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
       <p className="wback">
-        <Link href="/writing">All writing</Link>
+        <Link href="/blog">All posts</Link>
       </p>
     </main>
   );
 }
 
-export default async function WritingPage({ params }: Props) {
+export default async function BlogPage({ params }: Props) {
   const { slug } = await params;
   if (!slug?.length) {
-    if (posts().length === 0) notFound();
     return (
       <>
-        <WritingHeader />
+        <BlogHeader />
         <List />
       </>
     );
@@ -96,7 +96,7 @@ export default async function WritingPage({ params }: Props) {
   if (!post) notFound();
   return (
     <>
-      <WritingHeader />
+      <BlogHeader />
       <Article post={post} />
     </>
   );

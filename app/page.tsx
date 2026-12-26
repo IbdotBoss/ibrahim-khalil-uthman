@@ -158,7 +158,7 @@ function writing(): Application | undefined {
   if (shown.length === 0) return undefined;
   return {
     id: "writing",
-    name: "Writing",
+    name: "Blog",
     columns: [
       { key: "name", label: "Title", width: "56%" },
       { key: "topic", label: "Topic", width: "20%" },
@@ -167,7 +167,7 @@ function writing(): Application | undefined {
     records: shown.map((p) => ({
       id: `post-${p.slug}`,
       name: p.draft ? `${p.title} (draft)` : p.title,
-      href: `/writing/${p.slug}`,
+      href: `/blog/${p.slug}`,
       fields: { topic: p.topic, date: shortDate(p.date) },
     })),
   };

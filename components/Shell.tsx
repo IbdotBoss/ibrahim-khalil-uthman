@@ -313,6 +313,11 @@ export default function Shell({
                   <a href="#app-projects">View projects</a>
                   <a href="#app-skills">Technical skills</a>
                   <a href="#app-contact">Contact</a>
+                  {/* Ibrahim drew this on a screenshot to show where the link should go. It stayed. */}
+                  <a className="bloglink" href="/blog">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/blog-hand.png" alt="Blog" width={480} height={263} />
+                  </a>
                 </nav>
               )}
               <div className="stickerstage">
@@ -337,7 +342,7 @@ export default function Shell({
                   1 to {app.records.length} of {app.records.length}
                 </span>
               </div>
-              <div className="breadcrumb">{app.id === "writing" ? <a href="/writing">All writing</a> : "All"}</div>
+              <div className="breadcrumb">{app.id === "writing" ? <a href="/blog">All posts</a> : "All"}</div>
               {app.view === "form" ? (
                 app.records.map((r) => (
                   <div className="formview" key={r.id} id={`rec-${r.id}`} data-spy={r.id} data-app={app.name} data-appid={app.id}>
