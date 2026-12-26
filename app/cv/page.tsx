@@ -30,7 +30,7 @@ export default function CV() {
           {contact.records
             .filter((r) => r.id !== "cv")
             .map((r) => r.fields.handle)
-            .join("  ·  ")}
+            .join("\u00a0\u00a0·\u00a0 ")}
         </p>
       </header>
 
