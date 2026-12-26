@@ -294,9 +294,9 @@ export const applications: Application[] = [
         shot: "cad-quiz",
         fields: { state: "shipped", stack: "JavaScript · GitHub Pages", year: "2026" },
         problem:
-          "Every CAD practice bank online is scraped from exam dumps, and a wrong answer taught confidently is worse than no answer.",
+          "Practice sites disagree on the answer to the same question, and a wrong answer taught confidently is worse than no answer.",
         built:
-          "282 questions with every answer adjudicated against ServiceNow’s own documentation rather than practice sites. The audit found real errors, including a claim that GlideRecord is unavailable client side. Items that could not be settled say so instead of asserting.",
+          "309 questions, 254 of them written from or checked against ServiceNow’s own documentation. The audit found real errors, including a claim that GlideRecord is unavailable client side. Items that could not be settled say so instead of asserting.",
       },
       {
         id: "curate",
