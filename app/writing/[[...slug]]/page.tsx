@@ -42,7 +42,6 @@ function List() {
   return (
     <main className="wmain" id="main">
       <h1 className="wtitle">Writing</h1>
-      {all.length === 0 && <p>Nothing published yet.</p>}
       <ul className="wlist">
         {all.map((p) => (
           <li key={p.slug}>
@@ -85,6 +84,7 @@ function Article({ post }: { post: Post }) {
 export default async function WritingPage({ params }: Props) {
   const { slug } = await params;
   if (!slug?.length) {
+    if (posts().length === 0) notFound();
     return (
       <>
         <WritingHeader />

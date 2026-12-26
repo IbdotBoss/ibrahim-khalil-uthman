@@ -19,7 +19,9 @@ for (const page of pages) {
     if (/^https?:/.test(link)) { outside.add(link.replaceAll("&amp;", "&")); continue; }
     if (/^(mailto|tel|data|javascript):/.test(link)) continue;
     if (link.startsWith("#")) { if (link.length > 1 && !ids.has(link.slice(1))) broken.push(`${page}: ${link}`); continue; }
-    const path = decodeURIComponent(link.split(/[?#]/)[0]);
+    let path;
+    try { path = decodeURIComponent(new URL(link.replaceAll("&amp;", "&"), `${site}/${page.replaceAll("\\", "/")}`).pathname); }
+    catch { broken.push(`${page}: ${link} is not a valid address`); continue; }
     if (proxied.some((p) => path === p || path.startsWith(`${p}/`))) continue;
     const file = join(out, path);
     const found = [file, `${file}.html`, join(file, "index.html")].some((f) => existsSync(f) && statSync(f).isFile());

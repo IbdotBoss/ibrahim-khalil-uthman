@@ -256,7 +256,7 @@ export const applications: Application[] = [
         repo: "https://github.com/IbdotBoss/brent-no2-forecasting",
         fields: { state: "Final project", stack: "Python · LightGBM", year: "2026" },
         problem: "Forecast hourly nitrogen dioxide (NO2) levels up to 24 hours ahead at four monitoring stations in Brent.",
-        built: "Tested eight models against three baselines. On held-out November readings from three stations, LightGBM lowered mean 24-hour forecast error (RMSE) by 23.7% versus carrying forward the last reading.",
+        built: "Tested eight models against three baselines. On held-out November readings from the three stations with enough data, LightGBM lowered mean 24-hour forecast error (RMSE) by 23.7% versus carrying forward the last reading.",
       },
       {
         id: "sensore",

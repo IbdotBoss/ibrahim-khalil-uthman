@@ -38,7 +38,16 @@ function read(folder: string, file: string): Post {
     return value;
   };
   const date = need("date");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`${file}: write the date like 2027-01-31.`);
+  const real = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(real.getTime()) || real.toISOString().slice(0, 10) !== date) {
+    throw new Error(`${file}: write a real date like 2027-01-31.`);
+  }
+  if (!/^[a-z0-9-]+\.md$/.test(file)) {
+    throw new Error(`${file}: use only small letters, numbers and dashes in the file name. It becomes the address.`);
+  }
+  if (folder === PUBLISHED && settings.has("draft")) {
+    throw new Error(`${file} is marked as a draft but sits in content/writing. Move it to content/drafts.`);
+  }
   return {
     slug: file.replace(/\.md$/, ""),
     title: need("title"),
@@ -61,6 +70,8 @@ export function posts(): Post[] {
         .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
         .map((f) => read(folder, f))
     )
+    // A local draft of a published post stands in for it while previewing.
+    .filter((p, _, all) => p.draft || !all.some((other) => other.draft && other.slug === p.slug))
     .toSorted((a, b) => b.date.localeCompare(a.date));
 }
 

@@ -37,7 +37,8 @@ the platform uses on its own favourite stars.
 2. Fill in the settings at the top and write below them. `npm run dev` shows drafts. Git ignores them, because this repository is public.
 3. To publish, move the file to `content/writing/`, run `npm run check`, then commit and push.
 
-Set `home: no` to keep a post off the homepage. It still appears on `/writing`.
+Set `home: no` to keep a post off the homepage. It still appears on `/writing`. Keep at least one
+post on the homepage, because that is where the link to the full list is.
 
 ## Running it
 
