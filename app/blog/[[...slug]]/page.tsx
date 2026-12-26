@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { longDate, posts, type Post } from "@/lib/writing";
-import BlogHeader from "../BlogHeader";
+import Desk, { CLOSE_TO_HOME } from "@/components/Desk";
 import "../blog.css";
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -37,67 +37,74 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+// A short page, so only a few things sit beside it.
+const BESIDE = ["cat", "basketball", "bee", "urus"];
+
 function List() {
   const all = posts();
   return (
-    <main className="wmain" id="main">
-      <h1 className="wtitle">Blog</h1>
-      {all.length === 0 && <p>Nothing here yet. The first post is still a draft.</p>}
-      <ul className="wlist">
-        {all.map((p) => (
-          <li key={p.slug}>
-            <h2>
-              <Link href={`/blog/${p.slug}`}>{p.title}</Link>
-              {p.draft && <span className="wdraft">Draft</span>}
-            </h2>
-            <p>{p.summary}</p>
-            <p className="wmeta">
-              <time dateTime={p.date}>{longDate(p.date)}</time>
-              <span>{p.topic}</span>
+    <Desk title="Blog" here="/blog" close={CLOSE_TO_HOME} stickers={BESIDE}>
+      <div className="pagehead">
+        <h1>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="drawn" src="/blog-hand.png" alt="Blog" width={480} height={263} />
+        </h1>
+        {all.length === 0 && (
+          <>
+            <p className="lead">No posts yet.</p>
+            <p>
+              <Link className="button" href="/work">
+                See my work
+              </Link>
             </p>
-          </li>
-        ))}
-      </ul>
-    </main>
+          </>
+        )}
+      </div>
+      {all.length > 0 && (
+        <ul className="posts">
+          {all.map((p) => (
+            <li key={p.slug}>
+              <h2>
+                <Link href={`/blog/${p.slug}`}>{p.title}</Link>
+              </h2>
+              <p>{p.summary}</p>
+              <p className="small">
+                {p.draft && "Draft, "}
+                <time dateTime={p.date}>{longDate(p.date)}</time>, {p.topic}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Desk>
   );
 }
 
 function Article({ post }: { post: Post }) {
   return (
-    <main className="wmain" id="main">
+    <Desk title="Blog" here="/blog" close={{ href: "/blog", label: "Close and go back to all posts" }} stickers={BESIDE}>
       <article>
-        <h1 className="wtitle">{post.title}</h1>
-        <p className="wmeta">
-          <time dateTime={post.date}>{longDate(post.date)}</time>
-          <span>{post.topic}</span>
-          {post.draft && <span className="wdraft">Draft</span>}
-        </p>
+        <header className="pagehead">
+          <h1>{post.title}</h1>
+          <p className="small">
+            {post.draft && "Draft, "}
+            <time dateTime={post.date}>{longDate(post.date)}</time>, {post.topic}
+          </p>
+        </header>
         {/* The Markdown is Ibrahim's own file in this repository, not input from visitors. */}
-        <div className="wbody" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="body" dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
-      <p className="wback">
+      <p className="part">
         <Link href="/blog">All posts</Link>
       </p>
-    </main>
+    </Desk>
   );
 }
 
 export default async function BlogPage({ params }: Props) {
   const { slug } = await params;
-  if (!slug?.length) {
-    return (
-      <>
-        <BlogHeader />
-        <List />
-      </>
-    );
-  }
+  if (!slug?.length) return <List />;
   const post = find(slug);
   if (!post) notFound();
-  return (
-    <>
-      <BlogHeader />
-      <Article post={post} />
-    </>
-  );
+  return <Article post={post} />;
 }

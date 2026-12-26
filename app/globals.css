@@ -1,23 +1,20 @@
+/* The desk is the blue of the Mr. Faaja banner turned up, and the panel is the banner's yellow.
+   The U in the name is the only green. */
 :root {
+  --desk: #5bb0ea;
   --page: #ffffff;
-  --ink: #172b31;
-  --muted: #5b6b70;
-  --zebra: #f3f8f9;
-  --line: #ccd9dd;
-  --link: #006884;
-
-  --header-bg: #081426;
-  --rail-bg: #032d42;
-  --rail-ink: #ffffff;
-  --rail-muted: #bddee7;
-  --filter-bg: #597482;
+  --ink: #101418;
+  --soft: #4b555d;
+  --line: #d5dade;
+  --yellow: #ffd91f;
+  --red: #c8102a;
+  --purple: #4a2583;
   --mark: #62d84e;
 
-  --sans: var(--font-lato), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --shout: var(--font-shout), Impact, sans-serif;
+  --text: var(--font-text), "Helvetica Neue", Arial, sans-serif;
 
-  --rail: 320px;
-  --header: 52px;
-  --row: 32px;
+  --pad: 44px;
 }
 
 *,
@@ -27,70 +24,110 @@
 }
 
 html {
-  /* Set deliberately rather than left to the platform blue flash. The
-     draggables opt out below: there the drag itself is the feedback. */
-  -webkit-tap-highlight-color: rgba(0, 104, 132, 0.15);
+  background: var(--desk);
+  -webkit-tap-highlight-color: rgba(16, 20, 24, 0.15);
 }
 
-html,
 body {
   margin: 0;
-  padding: 0;
-  background: var(--page);
+  overflow-x: clip;
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 14px;
+  font-family: var(--text);
+  font-size: 17px;
   line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+h1,
+h2,
+.big {
+  font-family: var(--shout);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(38px, 6.4vw, 62px);
+}
+
+h2 {
+  font-size: clamp(25px, 3.4vw, 32px);
+}
+
+h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
 }
 
 button {
   font: inherit;
   color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
   cursor: pointer;
 }
 
 :focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 1px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* The skip link target takes focus programmatically; it should not then draw
-   a ring around the whole page. */
-.main:focus {
+/* The skip link target takes focus from script; it should not then draw a ring around the whole page. */
+.window:focus {
   outline: none;
 }
 
-.visuallyhidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.small {
+  font-size: 15px;
+}
+
+.lead {
+  font-size: 21px;
+  line-height: 1.45;
 }
 
 .skiplink {
   position: fixed;
-  top: 8px;
-  left: 8px;
+  top: 6px;
+  left: 6px;
   z-index: 40;
   padding: 10px 16px;
-  font-size: 14px;
   font-weight: 700;
-  color: var(--rail-ink);
-  background: var(--link);
-  border-radius: 2px;
+  color: var(--ink);
+  background: var(--yellow);
   transform: translateY(-200%);
 }
 
@@ -98,999 +135,626 @@ button {
   transform: none;
 }
 
-/* header */
+/* the bar on top */
 
-.header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: var(--header);
-  z-index: 30;
-  display: grid;
-  grid-template-columns: var(--rail) 1fr;
+.bar {
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  padding-left: env(safe-area-inset-left);
-  padding-right: max(20px, env(safe-area-inset-right));
-  background: var(--header-bg);
-  color: var(--rail-ink);
+  min-height: 44px;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  padding-top: env(safe-area-inset-top);
+  font-size: 15px;
+  white-space: nowrap;
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.bar :focus-visible {
+  outline-color: #ffffff;
 }
 
 .wordmark {
-  font-size: 20px;
+  padding: 6px 0;
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.4px;
-  padding-left: 20px;
+  text-decoration: none;
 }
 
-.wordmark .mark {
+.mark {
   color: var(--mark);
 }
 
-.pill {
-  position: absolute;
-  left: calc(var(--rail) + (100% - var(--rail)) / 2);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 32px;
-  padding: 6px 16px;
-  font-size: 16px;
+/* the desk */
+
+.desk {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 800px) minmax(240px, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding: 24px 24px 72px;
+  /* A tilted corner can poke out of the box the drag is held to. */
+  overflow-x: clip;
+}
+
+.icons {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+.icons a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 6px 4px;
+  font-size: 15px;
   font-weight: 700;
-  color: var(--rail-ink);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
 }
 
-.pill:hover {
-  border-color: rgba(255, 255, 255, 0.7);
+.icons img {
+  width: auto;
+  height: 68px;
 }
 
-.headmeta {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 14px;
-  color: var(--rail-muted);
-  white-space: nowrap;
+.icons a:hover span,
+.icons a[aria-current] span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
 }
 
-.avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #f3f8f9;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+.icons .blogicon {
+  padding: 10px 8px;
+  background: #ffffff;
+  transform: rotate(-4deg);
 }
 
-/* rail */
-
-.rail {
-  position: fixed;
-  top: var(--header);
-  bottom: 0;
-  left: 0;
-  width: var(--rail);
-  z-index: 20;
-  overflow-y: auto;
-  background: var(--rail-bg);
-  color: var(--rail-ink);
-  padding: 16px 0 48px;
-  padding-left: env(safe-area-inset-left);
-}
-
-.filterwrap {
-  padding: 0 16px 14px;
-}
-
-.filter {
+.icons .blogicon img {
   width: 100%;
-  height: 32px;
-  padding: 0 12px 0 40px;
-  font-family: inherit;
-  font-size: 16px;
-  color: var(--rail-ink);
-  background: var(--filter-bg)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff'%3E%3Cpath d='M1.5 2h13a.5.5 0 0 1 .38.83L10 8.4V13a.5.5 0 0 1-.24.43l-3 1.8A.5.5 0 0 1 6 14.8V8.4L1.12 2.83A.5.5 0 0 1 1.5 2'/%3E%3C/svg%3E")
-    no-repeat 14px 50% / 16px 16px;
-  border: 1px solid var(--rail-bg);
-  border-radius: 4px;
+  height: auto;
 }
 
-.filter::placeholder {
-  color: rgba(255, 255, 255, 0.85);
+.icons .blogicon[aria-current] {
+  outline: 3px solid var(--ink);
 }
 
-.filter::-webkit-search-cancel-button {
-  filter: invert(1);
-  cursor: pointer;
+.icons .sheet {
+  border: 1px solid var(--ink);
 }
 
-.appname {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  min-height: var(--row);
-  padding: 4px 12px 4px 16px;
-  font-size: 16px;
-}
-
-/* Only rows that actually go somewhere light up. The Favorites heading is the
-   same shape but is not a control. */
-.appname:has(a):hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-/* Matches the instance: 18px box, 16px glyph, label starting 8px after it.
-   The visible box stays 18px; the pseudo-element takes the pointer target to
-   the 24px minimum without moving anything. */
-.chev {
-  position: relative;
-  width: 18px;
-  height: 18px;
-  flex: 0 0 18px;
-  display: grid;
-  place-items: center;
-  color: var(--rail-ink);
-}
-
-button.chev::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-}
-
-.chevbox {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  transition: transform 120ms ease;
-}
-
-.chevbox[data-open="false"] {
-  transform: rotate(-90deg);
-}
-
-.chevbox svg {
-  display: block;
-}
-
-/* aria-disabled rather than disabled: a disabled button is not focusable, so
-   the explanation of why it is locked would never be read. */
-.chev[aria-disabled="true"] {
-  opacity: 0.4;
-  cursor: default;
-}
-
-.appjump,
-.appjumpstatic {
-  flex: 1 1 auto;
+.window {
   min-width: 0;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  font-size: 16px;
-  line-height: 20px;
+  background: var(--page);
 }
 
-/* The line falls on the chevron's centre, and a module's label lines up with
-   the label of the group it belongs to. */
-.modules {
-  margin-left: 25px;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.module {
+.strip {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  width: 100%;
-  min-height: var(--row);
-  padding: 4px 12px 4px 16px;
-  font-size: 16px;
-  line-height: 20px;
-  color: var(--rail-muted);
-  text-align: left;
+  min-height: 40px;
+  padding-left: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  border-bottom: 2px solid var(--ink);
 }
 
-.modulelink {
-  flex: 1 1 auto;
-  min-width: 0;
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-}
-
-.module:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.module[data-active="true"] {
-  color: var(--rail-ink);
-}
-
-/* Two rail labels wrap to two lines, so the star cannot simply be centred in
-   the row: it would float between the lines. It stays pinned to the top and
-   gets a box one line tall instead, which centres the glyph on the first line
-   whether the label wraps or not. Measured: within 0.8px of the label's centre
-   in every row, against 3.2px out before.
-
-   align-self: baseline looks like the idiomatic answer here and is not; it put
-   the glyph 5.2px out, because the star's baseline is not the text's. */
-.star {
-  position: relative;
-  flex: 0 0 auto;
-  align-self: flex-start;
+.close {
   display: grid;
   place-items: center;
-  height: 24px;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--mark);
-  opacity: 0;
-  transition: opacity 120ms ease;
+  width: 44px;
+  height: 38px;
 }
 
-/* One line of a 16px label at line-height 1.3, split between the wrapped and
-   unwrapped cases. */
-.module .star {
-  height: 22px;
-}
-
-.star::after {
-  content: "";
-  position: absolute;
-  inset: -1px -6px;
-}
-
-/* focus-within matters as much as hover: without it, tabbing to a star draws
-   a ring around an invisible glyph. */
-.appname:hover .star,
-.module:hover .star,
-.appname:focus-within .star,
-.module:focus-within .star,
-.star:focus-visible,
-.star[data-on="true"] {
-  opacity: 1;
-}
-
-.railgroup,
-.railempty {
-  font-size: 14px;
-  color: var(--rail-muted);
-  padding: 0 16px;
-  margin: 14px 0 6px;
-}
-
-.railgroup {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-/* main */
-
-.main {
-  margin-left: var(--rail);
-  padding-top: var(--header);
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-  background: var(--page);
-  min-height: 100vh;
-  /* dvh, so the mobile URL bar collapsing does not push the scroll hint below
-     the fold on the one screen that is meant to fit a screen. */
-  min-height: 100dvh;
-}
-
-.inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 0 30vh;
-}
-
-.about {
-  min-height: calc(100vh - var(--header));
-  min-height: calc(100dvh - var(--header));
-  /* The one boundary on this screen, and a visible one. Everything draggable
-     is free to move anywhere inside the black panel and nothing can escape it
-     to widen the document. clip rather than hidden: no scroll container. */
-  overflow: clip;
-  display: flex;
-  background: #000000;
+.close:hover {
   color: #ffffff;
+  background: var(--ink);
 }
 
-.aboutinner {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
-  /* 16px, the same gutter the toolbars, tables and link rows sit on. */
-  padding: 40px 16px 24px;
+.close:focus-visible {
+  outline-offset: -3px;
 }
 
-.helloline {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  /* Room above for the tilt, which lifts the plate's right corner into the
-     space the bismillah occupies. */
-  margin: 28px 0 24px;
+/* the first panel on the home page */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  column-gap: 20px;
+  padding: 20px 0 0 var(--pad);
+  background: var(--yellow);
 }
 
-.nameplate {
-  -webkit-tap-highlight-color: transparent;
-  flex: 0 0 auto;
-  padding: 12px 6px;
-  line-height: 0;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.nameplate[data-dragging="true"] {
-  cursor: grabbing;
-}
-
-.nameplate:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 4px;
-}
-
-.nameplatetilt {
-  display: block;
-  transform: rotate(-6deg);
-}
-
-.nameplatetilt img {
-  width: 232px;
-  height: auto;
-  display: block;
-  pointer-events: none;
-}
-
-.hello {
-  font-size: clamp(42px, 5vw, 56px);
-  line-height: 1.05;
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  margin: 0;
-}
-
-.aboutlinks {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 24px;
-  margin-bottom: 12px;
-}
-
-.aboutlinks a:focus-visible {
-  outline-color: currentColor;
-}
-
-.aboutlinks a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.abouttext {
-  font-size: 16px;
-  line-height: 1.85;
-  color: rgba(255, 255, 255, 0.72);
-  max-width: 54ch;
-  text-wrap: pretty;
-  margin: 0;
-}
-
+/* White writing on black in the file. Flipped and multiplied, it becomes ink on whatever is under it. */
 .bismillah {
-  -webkit-tap-highlight-color: transparent;
-  align-self: center;
-  width: 300px;
-  max-width: 62%;
-  margin-bottom: 28px;
-  line-height: 0;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 230px;
+  margin: 0 var(--pad) 18px 0;
+  filter: invert(1) contrast(1.3);
+  mix-blend-mode: multiply;
 }
 
-.bismillah img {
-  width: 100%;
-  height: auto;
-  display: block;
-  pointer-events: none;
-  mix-blend-mode: screen;
+.hero h1 {
+  grid-column: 1 / -1;
+  font-size: clamp(52px, 10.4vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
-.bismillah[data-dragging="true"] {
-  cursor: grabbing;
+.herotext {
+  padding: 22px 0 40px;
+  font-size: 18px;
 }
 
-.bismillah:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 6px;
-}
-
-/* list view */
-
-.listtoolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 45px;
-  padding: 6px 16px;
-  margin-top: 0;
-  background: #e5edef;
-  border-bottom: 1px solid rgba(203, 216, 221, 0.2);
-}
-
-.listtitle {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.listcount {
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
-
-.breadcrumb {
-  height: 30px;
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  background: var(--zebra);
-  font-size: 14px;
-  color: var(--ink);
-}
-
-.recordtable {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-[id^="rec-"],
-.listtoolbar,
-#about {
-  scroll-margin-top: calc(var(--header) + 12px);
-}
-
-.recordtable th {
-  height: var(--row);
-  padding: 4px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  color: var(--ink);
-  background: var(--page);
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-
-.recordtable td {
-  padding: 4px 16px;
-  font-size: 14px;
-  vertical-align: top;
-  border-bottom: 1px solid var(--line);
-}
-
-.recordtable tr[data-zebra="true"] > td {
-  background: var(--zebra);
-}
-
-.recordtable tr:hover > td {
-  background: #e8f1f4;
-}
-
-.recname {
-  display: inline-block;
-  padding-block: 4px;
-  margin-block: -4px;
-  overflow-wrap: anywhere;
-  color: var(--link);
-}
-
-/* Anchors only. A span.recname is the record's identifier, not a control, and
-   underlining it on hover promised a click that never happened. */
-a.recname:hover {
-  text-decoration: underline;
-}
-
-/* Periods, years and counts line up in a column; the description rows below
-   them are running text and should keep proportional figures. */
-.recordtable tbody td {
-  font-variant-numeric: tabular-nums;
-}
-
-.detail {
-  font-variant-numeric: normal;
-}
-
-/* The cell already supplies the 16px gutter. A second one indented every
-   description away from the row it describes. */
-.detail {
-  padding: 2px 0 16px;
-}
-
-.detail p {
-  margin: 0 0 8px;
-  font-size: 14px;
-  line-height: 1.75;
-  max-width: 76ch;
-  text-wrap: pretty;
-  color: var(--muted);
-}
-
-/* Keep screenshots compact so the next record stays easy to reach. */
-.evidence {
+.herotext p + p {
   margin-top: 12px;
 }
 
-.shot {
-  display: block;
-  max-width: 440px;
-  border: 1px solid var(--line);
-  line-height: 0;
+.me {
+  position: relative;
+  align-self: end;
+  margin-top: -150px;
 }
 
-.shot img {
-  width: 100%;
-  height: auto;
-  display: block;
+.me > img {
+  width: 290px;
 }
 
-a.shot:hover {
-  border-color: var(--link);
+.nameplate {
+  position: absolute;
+  left: -18px;
+  bottom: 14px;
+  z-index: 2;
 }
 
-a.shot:focus-visible {
-  outline: 2px solid var(--link);
-  outline-offset: 2px;
+.nameplate img {
+  width: 210px;
+  transform: rotate(-6deg);
 }
 
-/* Separate, labelled links, because they go to separate places. An image that
-   silently means something different from the title next to it is a guess. */
-.projectstack {
-  display: none;
-}
-
-.projlinks {
+.go {
   display: flex;
-  gap: 20px;
-}
-
-.projlinks a {
-  display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  min-height: 32px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 14px;
-  color: var(--link);
+  gap: 8px 24px;
+  font-weight: 700;
 }
 
-.noresults {
-  font-size: 14px;
-  color: var(--muted);
-  padding: 72px 0;
+.herotext .go {
+  margin-top: 22px;
+}
+
+.go a:not(.button) {
+  padding: 8px 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 11px 20px;
+  white-space: nowrap;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.button:hover {
+  text-decoration: underline;
+}
+
+/* parts of a page */
+
+.part {
+  padding: 48px var(--pad) 0;
+}
+
+.part:last-child {
+  padding-bottom: 52px;
+}
+
+.part > h2 {
+  margin-bottom: 14px;
+}
+
+[id] {
+  scroll-margin-top: 20px;
+}
+
+.rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px 24px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rows li > :last-child {
+  flex: none;
+  max-width: 60%;
+  color: var(--soft);
+  text-align: right;
+}
+
+.rows + p {
+  margin-top: 20px;
+}
+
+.built {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 24px;
+}
+
+.built a {
+  display: grid;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.built img {
+  width: 100%;
+  aspect-ratio: 1.9;
+  margin-bottom: 8px;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--line);
+}
+
+/* An odd number leaves a hole at the end, so the first one takes the whole row. */
+.built li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.big {
+  font-size: 23px;
+}
+
+.built a:hover .big {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.built .small {
+  color: var(--soft);
+}
+
+.part.hello {
+  margin-top: 56px;
+  padding-block: 44px 48px;
+  color: #ffffff;
+  background: var(--purple);
+}
+
+.hello :focus-visible {
+  outline-color: #ffffff;
+}
+
+.hello h2 {
+  font-size: clamp(34px, 6vw, 58px);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.contacts a {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  padding: 6px 0;
+}
+
+/* work */
+
+.pagehead {
+  padding: 40px var(--pad) 36px;
+  background: var(--yellow);
+}
+
+.pagehead p {
+  margin-top: 14px;
+}
+
+.pagehead .button {
+  margin-top: 10px;
+}
+
+.band {
+  --back: #ffffff;
+  --front: var(--ink);
+  padding: 44px var(--pad);
+  color: var(--front);
+  background: var(--back);
+}
+
+.band :focus-visible {
+  outline-color: var(--front);
+}
+
+.band h2 {
+  margin-bottom: 14px;
+  font-size: clamp(34px, 6vw, 58px);
+}
+
+.band p {
+  max-width: 62ch;
+  margin-top: 10px;
+}
+
+.band .go {
+  margin-top: 14px;
+}
+
+.band img {
+  margin-top: 22px;
+}
+
+/* Colours from the things on the desk: the dunks, the bike, the bee, the hoop, the Urus. */
+.band:nth-of-type(7n + 1) { --back: var(--purple); --front: #ffffff; }
+.band:nth-of-type(7n + 2) { --back: #ffb52e; }
+.band:nth-of-type(7n + 3) { --back: var(--ink); --front: #ffffff; }
+.band:nth-of-type(7n + 4) { --back: #f6a8b4; }
+.band:nth-of-type(7n + 5) { --back: #0b4f9c; --front: #ffffff; }
+.band:nth-of-type(7n + 6) { --back: #dfe5e9; }
+.band:nth-of-type(7n) { --back: #ff6a4d; }
+
+.job + .job {
+  margin-top: 28px;
+}
+
+.job .small {
+  margin-bottom: 6px;
+  color: var(--soft);
 }
 
 /* stickers */
 
-/* Height comes in as an inline style, measured on the client. It used to be
-   derived here from the stage's aspect ratio with the scale computed in CSS,
-   which was tidier and served the right layout on the very first paint. It also
-   relied on tan(atan2()) over two lengths to turn them into a ratio, and Safari
-   does not do that: on an iPhone the whole transform was dropped and the
-   collage rendered at a third of its size in a tall empty panel. Measuring in
-   JavaScript costs one frame of the wrong layout and works everywhere. */
-.stickerfit {
-  position: relative;
-  width: 100%;
-  margin-top: 16px;
+.pile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 34px 26px;
 }
 
-/* Taken out of flow deliberately. The stage is authored at a fixed size and
-   scaled with a transform, and a transform does not change the layout box, so
-   in flow this 1050px-wide div would widen the page at every smaller size.
-
-   Size and scale arrive as inline styles. See .stickerfit above for why they
-   are not computed in CSS.
-
-   No touch-action here. The stage is mostly empty black, and claiming touches
-   on it meant a finger landing between two stickers could not scroll the page.
-   Each sticker sets touch-action itself, which is where the drag actually is. */
-.stickers {
-  position: absolute;
-  top: 0;
-  left: 0;
-  transform-origin: top left;
-}
-
-.sticker {
+.thing {
   -webkit-tap-highlight-color: transparent;
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 6px;
-  background: #ffffff;
-  line-height: 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   cursor: grab;
   user-select: none;
-  touch-action: none;
+  /* A finger can still scroll the page by swiping up over a sticker, and drag it by starting sideways. */
+  touch-action: pan-y;
 }
 
-.sticker img {
-  width: 100%;
-  height: auto;
-  display: block;
-  pointer-events: none;
-}
-
-/* True cutout: a transparent PNG gets an outline traced around its alpha by
-   stacked drop-shadows. Useless on a rectangle, correct once cut out. */
-.sticker[data-cutout="true"] {
-  padding: 0;
-  background: none;
-  box-shadow: none;
-}
-
-.sticker[data-cutout="true"] img {
-  filter:
-    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
-    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)
-    drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
-}
-
-.sticker[data-dragging="true"],
-.disclaimer[data-dragging="true"],
-.nameplate[data-dragging="true"],
-.bismillah[data-dragging="true"] {
+.thing[data-dragging="true"] {
+  z-index: 5;
+  cursor: grabbing;
   will-change: transform;
 }
 
-.sticker[data-dragging="true"] {
-  cursor: grabbing;
+.thing img {
+  pointer-events: none;
 }
 
-.sticker:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.sticker,
+.note {
+  position: relative;
+  z-index: 1;
 }
 
-.stickerreset {
-  position: absolute;
-  /* The stage is scaled, so the authored padding has to overshoot to land on
-     a 24px target once the transform is applied. */
-  bottom: -7px;
-  left: -8px;
-  padding: 7px 8px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.6);
+/* A white edge traced around the cut-out, which is what makes it a sticker. */
+.sticker img[data-cutout="true"] {
+  filter:
+    drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff)
+    drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff);
 }
 
-.stickerreset:hover {
+.sticker img[data-cutout="false"] {
+  border: 6px solid #ffffff;
+}
+
+.note {
+  max-width: 290px;
+  padding: 12px 18px;
+  font-size: 16px;
+  line-height: 1.4;
   color: #ffffff;
+  background: var(--red);
 }
 
-@media (hover: none) {
-  .star {
-    opacity: 1;
+.tidy {
+  margin-top: 32px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.tidy button {
+  padding: 8px 4px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .blogicon:hover img {
+    animation: wiggle 420ms ease-in-out;
   }
 }
 
-/* 900px is the layout switch: rail from column to scrolling row. 690px is the
-   content switch: the collage and the disclaimer change shape. Nothing else
-   should invent a third number. */
-@media (max-width: 900px) {
-  .header {
-    grid-template-columns: 1fr auto;
-    gap: 10px;
-    padding-right: max(12px, env(safe-area-inset-right));
+@keyframes wiggle {
+  35% { transform: rotate(10deg) scale(1.08); }
+  70% { transform: rotate(-5deg) scale(1.08); }
+}
+
+/* On a wide screen the whole pile fits beside the window, so it stays in view. */
+@media (min-width: 1600px) {
+  .stuff {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+/* No room beside the window: the things go underneath it. */
+@media (max-width: 1100px) {
+  .desk {
+    grid-template-columns: 104px minmax(0, 1fr);
+  }
+
+  .stuff {
+    grid-column: 1 / -1;
+    padding-top: 20px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+
+  .me > img {
+    width: 240px;
+  }
+
+  .nameplate {
+    left: 4px;
+  }
+
+  .nameplate img {
+    width: 190px;
+  }
+}
+
+/* Phone: the icons sit in one row on top, the way they do on a phone. */
+@media (max-width: 700px) {
+  :root {
+    --pad: 20px;
+  }
+
+  .bar {
+    font-size: 14px;
+    padding-inline: 14px;
   }
 
   .wordmark {
-    padding-left: 14px;
-    font-size: 17px;
+    font-size: 15px;
   }
 
-  .pill {
-    display: none;
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 12px 48px;
   }
 
-  /* The header keeps its fixed position at this width, so the rail has to
-     start below it. Without this the filter renders underneath the wordmark:
-     visible in neither sense, and elementFromPoint returns the header. */
-  .rail {
+  .icons {
     position: static;
-    width: auto;
-    height: auto;
-    padding: calc(var(--header) + 12px) 0 12px;
-  }
-
-  .railmodules-mobilehide {
-    display: none;
-  }
-
-  .railrow {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    padding: 0 12px;
-    scroll-padding-inline: 12px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
-  }
-
-  .railrow .appblock {
-    flex: 0 0 auto;
-  }
-
-  .railrow .appname {
-    width: auto;
-    white-space: nowrap;
-  }
-
-  .railrow .chev {
-    display: none;
-  }
-
-  .main {
-    margin-left: 0;
-    padding-top: 0;
-  }
-
-  .inner {
-    padding: 0 0 20vh;
-  }
-
-  .hello {
-    font-size: 36px;
-  }
-
-  .nameplatetilt img {
-    width: 168px;
-  }
-
-  .hidemobile {
-    display: none;
-  }
-
-  .shot {
-    max-width: 280px;
-  }
-
-  .detail .projectstack {
-    display: block;
-    color: var(--muted);
-  }
-
-  /* One rule, and no negative margin: .main has no horizontal padding at this
-     width, so the black panel is already full bleed. */
-  .about {
-    min-height: 60vh;
-    min-height: 60dvh;
-    padding-bottom: 16px;
-  }
-}
-
-/* form view — for applications holding a single record, the way the
-   platform opens one record rather than listing many */
-
-/* 4px here plus 12px on the cells lands the labels on the same 16px gutter as
-   the tables, the way the links panel already does it. */
-.formview {
-  border-bottom: 1px solid var(--line);
-  padding: 6px 4px 18px;
-}
-
-.formgrid {
-  display: grid;
-  /* 200px label column plus the 12px gap the links panel gets from grid-gap,
-     so the value columns of the two views share an edge. */
-  grid-template-columns: 212px minmax(0, 1fr);
-  gap: 0;
-  margin: 0;
-  max-width: 860px;
-}
-
-.formgrid dt {
-  padding: 9px 12px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-
-.formgrid dd {
-  padding: 9px 12px;
-  margin: 0;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  border-bottom: 1px solid var(--line);
-}
-
-/* links panel — contact is links, not a table */
-
-.linkspanel {
-  list-style: none;
-  margin: 0;
-  padding: 0 4px;
-}
-
-.linkspanel li {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: baseline;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
-}
-
-.linkspanel li:hover {
-  background: var(--zebra);
-}
-
-.linkhandle {
-  font-size: 14px;
-  overflow-wrap: anywhere;
-  color: var(--ink);
-}
-
-.linknote {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-@media (max-width: 900px) {
-  .formgrid {
-    grid-template-columns: 142px minmax(0, 1fr);
-  }
-
-  .linkspanel li {
-    grid-template-columns: 130px minmax(0, 1fr);
-  }
-
-  .linknote {
-    display: none;
-  }
-}
-
-.appsection + .appsection .listtoolbar {
-  margin-top: 56px;
-}
-
-.about + .inner .appsection:first-child .listtoolbar {
-  margin-top: 0;
-}
-
-/* disclaimer — the platform's error notification, which is the joke */
-
-.disclaimer {
-  -webkit-tap-highlight-color: transparent;
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  margin-left: -230px;
-  width: 460px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px 10px 10px;
-  background: #16090b;
-  border: 1px solid #5b1a20;
-  border-radius: 999px;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-}
-
-.disclaimer[data-dragging="true"] {
-  cursor: grabbing;
-}
-
-.disclaimer:focus-visible {
-  outline: 2px solid #ff6b6b;
-  outline-offset: 3px;
-}
-
-.disclaimerpill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: #e8112d;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.disclaimericon {
-  display: grid;
-  place-items: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.disclaimertext {
-  font-size: 14px;
-  color: #ff8a8a;
-}
-
-
-/* The padding is the disclaimer's own row. Pinned to bottom: 8px it sat on top
-   of the last sticker row; the notification is meant to sit under the collage,
-   not in it. It can still be dragged back over if you want it there. */
-.stickerstage {
-  position: relative;
-  padding-bottom: 72px;
-}
-
-/* Full width with wrapping turned the notification into a slab two lines tall,
-   which is not what the platform shows and not what the desktop shows. Keep the
-   pill, shrink it to fit the pane, and centre it under the collage. 690px is
-   where the collage itself switches to its narrow layout, so both flip together. */
-@media (max-width: 690px) {
-  .stickerstage {
-    padding-bottom: 56px;
-  }
-
-  .disclaimer {
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    width: max-content;
-    max-width: 100%;
-    gap: 8px;
-    padding: 6px 12px 6px 6px;
-  }
-
-  .disclaimerpill {
-    padding: 4px 10px;
-    font-size: 11px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
     gap: 6px;
   }
 
-  .disclaimericon {
-    width: 14px;
-    height: 14px;
-    font-size: 10px;
+  .icons img {
+    height: 48px;
   }
 
-  .disclaimertext {
-    font-size: 11px;
+  .icons .blogicon {
+    align-self: center;
+    padding: 8px 5px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 128px;
+    column-gap: 8px;
+    padding-top: 14px;
+  }
+
+  .bismillah {
+    width: 180px;
+    margin-bottom: 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 16vw, 104px);
+  }
+
+  .herotext {
+    grid-column: 1 / -1;
+    padding: 14px 0 26px;
+    font-size: 17px;
+  }
+
+  .herotext p {
+    padding-right: var(--pad);
+  }
+
+  /* The photo stands beside the buttons. */
+  .herotext .go {
+    padding-right: 124px;
+  }
+
+  .herotext .go {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .me {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 120px;
+    margin: 0;
+  }
+
+  .me > img {
+    width: 100%;
+  }
+
+  .nameplate {
+    left: 6px;
+    bottom: 2px;
+  }
+
+  .nameplate img {
+    width: 96px;
+  }
+
+  .part {
+    padding-top: 38px;
+  }
+
+  .rows li {
+    flex-direction: column;
+  }
+
+  .rows li > :last-child {
+    max-width: none;
+    text-align: left;
+  }
+
+  .built {
+    gap: 24px 14px;
+  }
+
+  .big {
+    font-size: 18px;
+  }
+
+  .pile {
+    gap: 26px 18px;
+  }
+
+  .sticker {
+    max-width: 44%;
   }
 }
 
-/* Motion is decoration here: a chevron turning, a star fading in, the scroll
-   easing to a record. None of it carries meaning, so all of it can go. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1102,99 +766,23 @@ a.shot:focus-visible {
   }
 }
 
-/* Printing the index should give the record tables, not a full page of black
-   with thirteen stickers on it. /cv is still the better thing to print. */
+/* On paper, only what is in the window. */
 @media print {
   .skiplink,
-  .header,
-  .rail,
-  .stickerstage,
-  .bismillah {
+  .bar,
+  .icons,
+  .strip,
+  .stuff,
+  .nameplate {
     display: none !important;
   }
 
-  .main {
-    margin-left: 0;
-    padding-top: 0;
-    min-height: 0;
-  }
-
-  .about {
-    min-height: 0;
-    padding: 0 0 12pt;
+  html {
     background: none;
-    color: #000000;
-    break-after: avoid;
   }
 
-  .hello {
-    font-size: 24pt;
-    margin-bottom: 8pt;
-  }
-
-  .abouttext {
-    color: #000000;
-  }
-
-  .inner {
+  .desk {
+    display: block;
     padding: 0;
   }
-
-  .listtoolbar {
-    background: none;
-    border-bottom: 1px solid #000000;
-  }
-
-  .evidence {
-    display: none;
-  }
-
-  .appsection,
-  .recordtable tr,
-  .formview,
-  .linkspanel li {
-    break-inside: avoid;
-  }
-
-  .appsection + .appsection .listtoolbar {
-    margin-top: 18pt;
-  }
-}
-
-.abouttext + .abouttext {
-  margin-top: 12px;
-}
-
-.breadcrumb a {
-  color: var(--link);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.aboutlinks {
-  align-items: center;
-}
-
-.aboutlinks a.bloglink {
-  text-decoration: none;
-  border: 0;
-  transform: rotate(-4deg);
-}
-
-.bloglink img {
-  display: block;
-  width: 104px;
-  height: auto;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .aboutlinks a.bloglink:hover {
-    animation: blog-wiggle 420ms ease-in-out;
-  }
-}
-
-@keyframes blog-wiggle {
-  0%, 100% { transform: rotate(-4deg); }
-  35% { transform: rotate(6deg) scale(1.08); }
-  70% { transform: rotate(-9deg) scale(1.08); }
 }

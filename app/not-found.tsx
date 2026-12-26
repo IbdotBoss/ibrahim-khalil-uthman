@@ -1,15 +1,18 @@
 import Link from "next/link";
+import Desk, { CLOSE_TO_HOME } from "@/components/Desk";
 
 export default function NotFound() {
   return (
-    <main style={{ maxWidth: 640, margin: "0 auto", padding: "96px 28px" }}>
-      <h1 style={{ fontSize: 30, fontWeight: 700, margin: "0 0 10px" }}>Record not found</h1>
-      <p style={{ fontSize: 15, color: "#5b6b70", margin: "0 0 20px" }}>
-        No record matches that address.
-      </p>
-      <Link href="/" style={{ color: "#006884", fontSize: 14 }}>
-        ← back to the list
-      </Link>
-    </main>
+    <Desk title="Not found" close={CLOSE_TO_HOME} stickers={["ghost"]}>
+      <div className="pagehead">
+        <h1>Nothing here</h1>
+        <p className="lead">No page has that address.</p>
+        <p>
+          <Link className="button" href="/">
+            Go home
+          </Link>
+        </p>
+      </div>
+    </Desk>
   );
 }

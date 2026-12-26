@@ -5,14 +5,10 @@ import { useCallback, useRef, useState } from "react";
 type Box = { left: number; top: number; w: number; h: number };
 
 /**
- * Pointer drag plus arrow-key nudging, shared by the bismillah and the
- * disclaimer.
+ * Pointer drag plus arrow-key nudging, shared by everything on the desk.
  *
- * Movement is clamped to the black panel. Without it the disclaimer could be
- * dragged off to the right, which widened the document by however far it went
- * and left the page scrolling sideways into empty white. Clipping alone would
- * stop that but would also let it be thrown out of sight with no way back, and
- * unlike the stickers it has no reset.
+ * Movement is clamped to the desk. Without it a sticker could be dragged off to
+ * the right, which would widen the page and leave it scrolling sideways.
  */
 export function useDraggable(start = { x: 0, y: 0 }) {
   const [pos, setPos] = useState(start);
@@ -27,7 +23,7 @@ export function useDraggable(start = { x: 0, y: 0 }) {
   const measure = useCallback((el: HTMLElement, at: { x: number; y: number }) => {
     const r = el.getBoundingClientRect();
     base.current = { left: r.left - at.x, top: r.top - at.y, w: r.width, h: r.height };
-    bounds.current = el.closest(".about")?.getBoundingClientRect() ?? null;
+    bounds.current = el.closest(".desk")?.getBoundingClientRect() ?? null;
   }, []);
 
   const clamp = useCallback((p: { x: number; y: number }) => {
@@ -42,6 +38,7 @@ export function useDraggable(start = { x: 0, y: 0 }) {
 
   const onPointerDown = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
+      if (e.button !== 0) return;
       try {
         e.currentTarget.setPointerCapture(e.pointerId);
       } catch {}
@@ -62,6 +59,8 @@ export function useDraggable(start = { x: 0, y: 0 }) {
 
   const onKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLElement>) => {
+      // Alt and left arrow is the browser's Back.
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       const step = e.shiftKey ? 16 : 4;
       const map: Record<string, [number, number]> = {
         ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step],
@@ -89,6 +88,8 @@ export function useDraggable(start = { x: 0, y: 0 }) {
       onPointerDown,
       onPointerMove,
       onPointerUp: () => setDragging(false),
+      // The browser takes the touch back when a finger that landed on a sticker is really scrolling.
+      onPointerCancel: () => setDragging(false),
       onKeyDown,
     },
   };

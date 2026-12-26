@@ -1,23 +1,8 @@
-/* Reads on screen, prints to one clean page. Same data as the site, so the
+/* Reads on screen, prints without the desk around it. Same data as the site, so the
    two cannot drift apart. */
 
 .cv {
-  max-width: 780px;
-  margin: 0 auto;
-  padding: 48px 32px 96px;
-  color: var(--ink);
-  background: var(--page);
-}
-
-.cvback {
-  display: inline-block;
-  font-size: 14px;
-  color: var(--link);
-  margin-bottom: 32px;
-}
-
-.cvback:hover {
-  text-decoration: underline;
+  padding: 36px var(--pad) 56px;
 }
 
 .cvhead {
@@ -27,41 +12,38 @@
 }
 
 .cvhead h1 {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: clamp(27px, 4.6vw, 38px);
   letter-spacing: -0.02em;
   margin: 0 0 4px;
 }
 
 .cvrole {
   margin: 0 0 6px;
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 700;
 }
 
 .cvcontact {
-  margin: 0;
-  font-size: 13px;
-  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  font-size: 16px;
+  color: var(--soft);
 }
 
 .cv section {
-  margin-top: 24px;
+  margin-top: 32px;
 }
 
 .cv h2 {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 23px;
   margin: 0 0 10px;
   padding-bottom: 5px;
   border-bottom: 1px solid var(--line);
 }
 
 .cventry {
-  margin-bottom: 14px;
+  margin-bottom: 20px;
   break-inside: avoid;
 }
 
@@ -70,7 +52,7 @@
   justify-content: space-between;
   gap: 16px;
   align-items: baseline;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .cvtitle {
@@ -78,23 +60,24 @@
 }
 
 .cvsub {
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--soft);
+  font-size: 16px;
 }
 
 .cvmeta {
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--soft);
+  font-size: 16px;
   white-space: nowrap;
 }
 
 .cv ul {
   margin: 5px 0 0;
-  padding-left: 17px;
+  padding-left: 19px;
+  list-style: disc;
 }
 
 .cv li {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.6;
   margin-bottom: 3px;
 }
@@ -107,8 +90,8 @@
 
 .cvprint {
   margin-top: 40px;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: 15px;
+  color: var(--soft);
 }
 
 @media (max-width: 690px) {
@@ -118,8 +101,30 @@
   }
 }
 
+/* Label left, list right, so the areas form a column the eye can run down. */
+.cvskill {
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 4px;
+  font-size: 16px;
+}
+
+.cvskill .cvtitle {
+  flex: 0 0 150px;
+}
+
+@media screen and (max-width: 690px) {
+  .cvskill {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .cvskill .cvtitle {
+    display: block;
+  }
+}
+
 @media print {
-  .cvback,
   .cvprint {
     display: none;
   }
@@ -138,24 +143,30 @@
     margin-top: 16px;
   }
 
+  .cv h2 {
+    font-size: 13pt;
+  }
+
+  .cvrole,
+  .cvrow,
+  .cvsub,
+  .cvmeta,
+  .cvcontact,
   .cv li {
     font-size: 10pt;
     line-height: 1.45;
   }
 
+  .cventry {
+    margin-bottom: 9pt;
+  }
+
+  .cvcols {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
   @page {
     margin: 14mm;
   }
-}
-
-/* Label left, list right, so the areas form a column the eye can run down. */
-.cvskill {
-  justify-content: flex-start;
-  gap: 12px;
-  margin-bottom: 4px;
-  font-size: 13px;
-}
-
-.cvskill .cvtitle {
-  flex: 0 0 96px;
 }

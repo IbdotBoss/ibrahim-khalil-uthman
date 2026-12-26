@@ -1,35 +1,17 @@
 # ibrahim-khalil-uthman
 
-My personal site, built as the ServiceNow platform navigator. Applications down
-the left, records on the right, everything is a record.
-
-The joke is never explained on the site itself. If you work with the platform
-you recognised it in the first second; if you don't, it's an index that happens
-to be well organised.
+My personal site. It is my desk: things lying around, and one window open.
 
 **Live:** https://www.ibrahimuthman.me · **Stack:** Next.js 16, static export, plain CSS
 
 ## Why it looks like that
 
-Every value in the interface was measured from a real ServiceNow instance with
-dev tools rather than eyeballed from screenshots:
+The blue and yellow come from the Mr. Faaja banner. The colours on the work page come from the
+stickers. The U in my name is the only green in the design. The blog link is the word as I drew it by hand.
 
-| | |
-|---|---|
-| header | 52px, `#081426` |
-| rail | 320px, `#032D42`, 32px rows at 16px |
-| content | `#FFFFFF`, ink `#172B31`, Lato 14px |
-| list bands | toolbar `#E5EDEF` 45px, breadcrumb `#F3F8F9` 30px |
-| rows | 31px, zebra `#FFFFFF` / `#F3F8F9` |
-| borders | `#CCD9DD` · links `#006884` · star `#62D84E` |
+Big type is Dela Gothic One, everything else is Schibsted Grotesk. Both are free under the Open Font Licence.
 
-Two earlier attempts were built from descriptions instead, and both were wrong
-in ways that were obvious the moment anything was actually measured. The content
-pane is white, not dark; the rail is `#032D42`, not the near-black I had read off
-a tooltip by mistake.
-
-Colour is one visible mark: a single green letter in the wordmark, the same green
-the platform uses on its own favourite stars.
+The home page shows a Blog section only when there is a post to show.
 
 ## Writing a post
 
@@ -37,8 +19,7 @@ the platform uses on its own favourite stars.
 2. Fill in the settings at the top and write below them. `npm run dev` shows drafts. Git ignores them, because this repository is public.
 3. To publish, move the file to `content/writing/`, run `npm run check`, then commit and push.
 
-Set `home: no` to keep a post off the homepage. It still appears on `/blog`. Keep at least one
-post on the homepage, because that is where the link to the full list is.
+Set `home: no` to keep a post off the homepage. It still appears on `/blog`.
 
 ## Running it
 
@@ -57,17 +38,21 @@ dev server down with an unexplained Internal Server Error. See
 
 ```
 app/
-  page.tsx          reads public/stickers at build time, renders Shell
+  page.tsx          the home page
+  work/             projects, jobs and certificates
+  blog/             the list and the posts
   cv/               the CV, rendered from the same records as the site
-  globals.css       every token, one file
+  globals.css       every colour, and the styles for the desk, home and work
 components/
-  Shell.tsx         header, rail, filter, favourites, the record views
-  Stickers.tsx      the draggable collage
+  Desk.tsx          the bar, the icons, the window and the stickers around every page
+  Stickers.tsx      the pile of stickers, in the order they land
   useDraggable.ts   pointer drag plus arrow-key nudging
 data/
   records.ts        single source for both the site and the CV
+lib/
+  images.ts         reads the sticker and screenshot folders at build time
 scripts/
-  audit.js          paste into the console to measure the built page
+  look.mjs          opens the built site at phone and laptop size and fails on anything broken
   guard-build.js    stops a build clobbering the dev server
 ```
 
@@ -76,7 +61,7 @@ scripts/
 Drop an image into `public/stickers`. It appears with no code change. Transparency
 is read from the PNG header at build time, so a cut-out image gets a white outline
 traced round its alpha and a photo with a solid background gets a photo frame.
-Give it a placement in `PLACED` in `Stickers.tsx` if you don't want it scattered.
+The page finds room for it. Give it a size and a tilt in `KNOWN` in `Stickers.tsx` if you want a say.
 
 Full-size sources are kept in `assets/sticker-originals/`, outside `public/` so
 they are backed up by the repo without being served. The copies in
@@ -84,11 +69,5 @@ they are backed up by the repo without being served. The copies in
 
 ### Adding a record
 
-Everything on the site and the CV comes from `data/records.ts`. Each application
-declares its own columns, so Experience shows Role / Company / Type / Period while
-Projects shows Name / State / Stack / Year. Applications holding a single record
-use `view: "form"`, which is the platform's other view; Contact uses
-`view: "links"`.
-
-`siteDetail: false` keeps a record's write-up out of the site list while the CV
-still uses it.
+Everything on the site and the CV comes from `data/records.ts`. A project's `shot` names its picture in
+`public/shots`. `onCv: true` puts it on the CV too.

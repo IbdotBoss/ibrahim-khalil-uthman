@@ -1,6 +1,6 @@
 # Sticker images
 
-Drop a file here and it appears on the About screen. The build reads the folder,
+Drop a file here and it appears on the desk. The build reads the folder,
 so there is no filename list to maintain and no extension to declare.
 
 ## Adding one
@@ -9,15 +9,11 @@ so there is no filename list to maintain and no extension to declare.
    alpha; a rectangle with a background gets a photo frame instead. Both look
    deliberate, but only if the file matches the one you meant.
 2. Export as **WebP, quality 82**, longest edge 800–900px. See the budget below.
-3. Add a placement to `PLACED` and `PLACED_NARROW` in `components/Stickers.tsx`.
+3. Optional: give it a size and a tilt in `KNOWN` in `components/Stickers.tsx`.
+   Without an entry it lands at the end of the pile at a middling size.
 
-Step 3 is not optional. Anything without a placement falls back to a six-point
-ring cycled by file index, so two unplaced files land on the same coordinates and
-stack, and the ring uses wide-stage coordinates that sit off the panel entirely
-on a phone. Three files were invisible on mobile for exactly this reason.
-
-`bismillah` and `avatar` are reserved: they have fixed roles elsewhere and are
-skipped by the collage.
+`bismillah`, `avatar`, `photo` and `pepe` are reserved: they have fixed places
+elsewhere and are left out of the pile.
 
 ## Budget
 

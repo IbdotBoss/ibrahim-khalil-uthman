@@ -1,14 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Lato } from "next/font/google";
+import { Dela_Gothic_One, Schibsted_Grotesk } from "next/font/google";
 import { SITE } from "./site";
 import "./globals.css";
 
-const lato = Lato({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-lato",
-  display: "swap",
-});
+const shout = Dela_Gothic_One({ subsets: ["latin"], weight: "400", variable: "--font-shout", display: "swap" });
+const text = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-text", display: "swap" });
 
 // The tab and the home screen say Mr. Faaja; the page itself, the wordmark and
 // the CV all still say the name a recruiter is searching for.
@@ -28,7 +24,7 @@ export const metadata: Metadata = {
     title: NAME,
     description: DESCRIPTION,
     locale: "en_GB",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Ibrahim Khalil Uthman, ServiceNow Developer" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Hey, I’m Ibrahim" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -41,16 +37,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  // The header is the only fixed element and it is a solid bar, so covering the
-  // notch is safe as long as its padding uses the insets. See globals.css.
+  // The bar on top is a solid colour, so covering the notch is safe as long as
+  // its padding uses the insets. See globals.css.
   viewportFit: "cover",
-  themeColor: "#081426",
+  themeColor: "#101418",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={lato.variable}>
+    <html lang="en-GB" className={`${shout.variable} ${text.variable}`}>
       <body>{children}</body>
     </html>
   );

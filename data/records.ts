@@ -1,5 +1,3 @@
-export type Column = { key: string; label: string; width?: string; hideOnMobile?: boolean };
-
 export type Rec = {
   id: string;
   name: string;
@@ -7,24 +5,20 @@ export type Rec = {
   fields: Record<string, string>;
   problem?: string;
   built?: string;
-  /** false = keep the detail for the CV but do not print it on the site list */
-  siteDetail?: boolean;
   /** Public source. Separate from href, which is where the thing actually runs. */
   repo?: string;
   /** Chosen for the CV. The CV is the edited record, the site is the full one. */
   onCv?: boolean;
-  /** One line for the site's table. problem and built stay the CV's bullets, so
+  /** One line for the work page. problem and built stay the CV's bullets, so
       the two pages say different things rather than the same thing twice. */
   brief?: string;
-  /** Basename in public/shots. The screenshot links to href, same as the name. */
+  /** Basename in public/shots. */
   shot?: string;
 };
 
 export type Application = {
   id: string;
   name: string;
-  view?: "list" | "form" | "links";
-  columns: Column[];
   records: Rec[];
 };
 
@@ -48,12 +42,6 @@ export const applications: Application[] = [
   {
     id: "experience",
     name: "Experience",
-    columns: [
-      { key: "name", label: "Role", width: "30%" },
-      { key: "company", label: "Company", width: "24%" },
-      { key: "type", label: "Type", width: "14%", hideOnMobile: true },
-      { key: "period", label: "Period", width: "20%" },
-    ],
     records: [
       {
         id: "sn-developer",
@@ -65,7 +53,6 @@ export const applications: Application[] = [
           type: "Part-time",
           period: "May 2026 — present",
         },
-        siteDetail: false,
         problem:
           "Automates enterprise workflows with Business Rules and Client Scripts, streamlining ITSM and asset processes.",
         built:
@@ -81,7 +68,6 @@ export const applications: Application[] = [
           type: "Internship",
           period: "May — Sep 2025",
         },
-        siteDetail: false,
         problem:
           "Administered user roles, group memberships, Access Control Lists and security policies across platform environments.",
         built:
@@ -97,7 +83,6 @@ export const applications: Application[] = [
           type: "Internship",
           period: "May — Sep 2024",
         },
-        siteDetail: false,
         problem:
           "Managed the full lifecycle of IT hardware and software licence allocation.",
         built:
@@ -109,7 +94,6 @@ export const applications: Application[] = [
           "Physical asset tracking through onboarding and offboarding, keeping the central inventory accurate and coordinating refresh cycles with other departments.",
         name: "Hardware Asset Manager",
         fields: { company: "Innovastra", type: "Full-time", period: "Jul — Dec 2023" },
-        siteDetail: false,
         problem:
           "Tracked physical IT assets, hardware distribution and device reclamation through employee onboarding and offboarding.",
         built:
@@ -121,7 +105,6 @@ export const applications: Application[] = [
           "High-volume operational and asset records, audited in Excel to catch inconsistencies and duplicates.",
         name: "Data Entry Specialist",
         fields: { company: "Innovastra", type: "Full-time", period: "May — Jul 2023" },
-        siteDetail: false,
         problem:
           "Entered and verified high volumes of operational and asset records into company databases.",
         built:
@@ -132,12 +115,6 @@ export const applications: Application[] = [
   {
     id: "certifications",
     name: "Certifications",
-    columns: [
-      { key: "name", label: "Certification", width: "40%" },
-      { key: "issuer", label: "Issuer", width: "24%" },
-      { key: "code", label: "Code", width: "16%", hideOnMobile: true },
-      { key: "year", label: "Year", width: "12%" },
-    ],
     records: [
       {
         id: "cad",
@@ -159,13 +136,6 @@ export const applications: Application[] = [
   {
     id: "education",
     name: "Education",
-    view: "form",
-    columns: [
-      { key: "name", label: "Course", width: "34%" },
-      { key: "institution", label: "Institution", width: "26%" },
-      { key: "result", label: "Result", width: "22%", hideOnMobile: true },
-      { key: "period", label: "Period", width: "18%" },
-    ],
     records: [
       {
         id: "beng",
@@ -183,10 +153,6 @@ export const applications: Application[] = [
   {
     id: "skills",
     name: "Skills",
-    columns: [
-      { key: "name", label: "Area", width: "26%" },
-      { key: "value", label: "Detail" },
-    ],
     records: [
       {
         id: "sk-servicenow",
@@ -231,12 +197,6 @@ export const applications: Application[] = [
   {
     id: "projects",
     name: "Projects",
-    columns: [
-      { key: "name", label: "Name", width: "24%" },
-      { key: "state", label: "State", width: "12%" },
-      { key: "stack", label: "Stack", hideOnMobile: true },
-      { key: "year", label: "Year", width: "10%" },
-    ],
     records: [
       {
         id: "wallet-talk",
@@ -324,12 +284,6 @@ export const applications: Application[] = [
   {
     id: "contact",
     name: "Contact",
-    view: "links",
-    columns: [
-      { key: "name", label: "Channel", width: "24%" },
-      { key: "handle", label: "Handle", width: "46%" },
-      { key: "note", label: "Note", hideOnMobile: true },
-    ],
     records: [
       {
         id: "email",
@@ -364,3 +318,6 @@ export const applications: Application[] = [
     ],
   },
 ];
+
+/** The records in one group, by its id. */
+export const recordsOf = (id: string) => applications.find((a) => a.id === id)!.records;
