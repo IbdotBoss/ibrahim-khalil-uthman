@@ -6,3 +6,6 @@ out
 next-env.d.ts
 
 .vercel
+
+# Unfinished posts. This repository is public.
+content/drafts

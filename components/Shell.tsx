@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { applications, about, profile, type Application, type Rec } from "@/data/records";
+import { applications as fixed, about, profile, type Application, type Rec } from "@/data/records";
 import Clock from "./Clock";
 import Stickers, { type StickerFile } from "./Stickers";
 import Bismillah from "./Bismillah";
@@ -42,10 +42,18 @@ function Star({ on, onClick, label }: { on: boolean; onClick: () => void; label:
 export default function Shell({
   stickers,
   shots,
+  writing,
 }: {
   stickers: StickerFile[];
   shots: Record<string, Shot>;
+  writing?: Application;
 }) {
+  // Writing sits straight after Projects: what was built, then what was learned.
+  const applications = useMemo(() => {
+    if (!writing) return fixed;
+    const at = fixed.findIndex((a) => a.id === "projects") + 1;
+    return [...fixed.slice(0, at), writing, ...fixed.slice(at)];
+  }, [writing]);
   const [query, setQuery] = useState("");
   const [faves, setFaves] = useState<string[]>([]);
   const [activeRecord, setActiveRecord] = useState<string>("about");
@@ -88,7 +96,7 @@ export default function Shell({
       applications
         .map((app) => ({ ...app, records: app.records.filter((r) => matches(query, r, app)) }))
         .filter((app) => app.records.length > 0),
-    [query]
+    [applications, query]
   );
 
   const aboutVisible = !query || "about".includes(query.toLowerCase());
@@ -136,7 +144,7 @@ export default function Shell({
       applications
         .flatMap((a) => a.records.map((r) => ({ r, app: a })))
         .filter(({ r }) => faves.includes(r.id)),
-    [faves]
+    [applications, faves]
   );
 
   const favedMatches = useMemo(
@@ -329,7 +337,7 @@ export default function Shell({
                   1 to {app.records.length} of {app.records.length}
                 </span>
               </div>
-              <div className="breadcrumb">All</div>
+              <div className="breadcrumb">{app.id === "writing" ? <a href="/writing">All writing</a> : "All"}</div>
               {app.view === "form" ? (
                 app.records.map((r) => (
                   <div className="formview" key={r.id} id={`rec-${r.id}`} data-spy={r.id} data-app={app.name} data-appid={app.id}>

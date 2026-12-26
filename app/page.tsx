@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import Shell, { type Shot } from "@/components/Shell";
+import type { Application } from "@/data/records";
+import { posts, shortDate } from "@/lib/writing";
 
 // Read the sticker folder at build time so dropping a file into
 // public/stickers is all that is needed. No filename list to maintain,
@@ -150,11 +152,33 @@ function shots(): Record<string, Shot> {
   return out;
 }
 
+/** Posts marked `home: yes`, as one more application in the navigator. None published, no section. */
+function writing(): Application | undefined {
+  const shown = posts().filter((p) => p.home);
+  if (shown.length === 0) return undefined;
+  return {
+    id: "writing",
+    name: "Writing",
+    columns: [
+      { key: "name", label: "Title", width: "56%" },
+      { key: "topic", label: "Topic", width: "20%" },
+      { key: "date", label: "Date", width: "24%" },
+    ],
+    records: shown.map((p) => ({
+      id: `post-${p.slug}`,
+      name: p.draft ? `${p.title} (draft)` : p.title,
+      href: `/writing/${p.slug}`,
+      fields: { topic: p.topic, date: shortDate(p.date) },
+    })),
+  };
+}
+
 export default function Home() {
   return (
     <Shell
       stickers={stickerFiles().map((file) => ({ file, ...imageMeta(file) }))}
       shots={shots()}
+      writing={writing()}
     />
   );
 }

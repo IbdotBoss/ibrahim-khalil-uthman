@@ -1160,3 +1160,13 @@ a.shot:focus-visible {
     margin-top: 18pt;
   }
 }
+
+.abouttext + .abouttext {
+  margin-top: 12px;
+}
+
+.breadcrumb a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

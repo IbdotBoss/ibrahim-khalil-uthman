@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
 const out = "out";
+const site = readFileSync("app/site.ts", "utf8").match(/"(https:[^"]+)"/)[1];
 const rewrites = JSON.parse(readFileSync("vercel.json", "utf8")).rewrites ?? [];
 const proxied = rewrites.map((r) => r.source.split("/:")[0]);
 const pages = readdirSync(out, { recursive: true }).map(String).filter((f) => f.endsWith(".html"));
@@ -14,6 +15,7 @@ for (const page of pages) {
   const html = readFileSync(join(out, page), "utf8");
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   for (const [, link] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    if (link.startsWith(site)) continue; // our own address, maybe not published yet
     if (/^https?:/.test(link)) { outside.add(link.replaceAll("&amp;", "&")); continue; }
     if (/^(mailto|tel|data|javascript):/.test(link)) continue;
     if (link.startsWith("#")) { if (link.length > 1 && !ids.has(link.slice(1))) broken.push(`${page}: ${link}`); continue; }

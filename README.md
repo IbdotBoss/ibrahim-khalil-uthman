@@ -7,7 +7,7 @@ The joke is never explained on the site itself. If you work with the platform
 you recognised it in the first second; if you don't, it's an index that happens
 to be well organised.
 
-**Live:** not deployed yet · **Stack:** Next.js 15, static export, plain CSS
+**Live:** https://www.ibrahimuthman.me · **Stack:** Next.js 16, static export, plain CSS
 
 ## Why it looks like that
 
@@ -30,6 +30,14 @@ a tooltip by mistake.
 
 Colour is one visible mark: a single green letter in the wordmark, the same green
 the platform uses on its own favourite stars.
+
+## Writing a post
+
+1. Copy `content/writing/_template.md` to `content/drafts/my-post.md`. The file name becomes the address.
+2. Fill in the settings at the top and write below them. `npm run dev` shows drafts. Git ignores them, because this repository is public.
+3. To publish, move the file to `content/writing/`, run `npm run check`, then commit and push.
+
+Set `home: no` to keep a post off the homepage. It still appears on `/writing`.
 
 ## Running it
 

@@ -1,2 +1,2 @@
-/** One place to change when the domain moves off vercel.app. */
-export const SITE = "https://ibrahim-khalil-uthman.vercel.app";
+/** The address used in shared links, the sitemap and canonical tags. */
+export const SITE = "https://www.ibrahimuthman.me";
