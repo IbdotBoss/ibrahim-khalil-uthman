@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = find(slug);
   const url = post ? `/blog/${post.slug}` : "/blog";
   const title = post?.title ?? "Blog";
-  const description = post?.summary ?? DESCRIPTION;
+  const description = post?.summary || DESCRIPTION;
   return {
     title: `${title} · Ibrahim Uthman`,
     description,
@@ -67,7 +67,7 @@ function List() {
               <h2>
                 <Link href={`/blog/${p.slug}`}>{p.title}</Link>
               </h2>
-              <p>{p.summary}</p>
+              {p.summary && <p>{p.summary}</p>}
               <p className="small">
                 {p.draft && "Draft, "}
                 <time dateTime={p.date}>{longDate(p.date)}</time>, {p.topic}
