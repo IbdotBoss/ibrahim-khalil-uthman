@@ -7,6 +7,8 @@ export type Post = {
   title: string;
   /** YYYY-MM-DD */
   date: string;
+  /** HH:MM, optional */
+  time: string;
   topic: string;
   summary: string;
   /** Listed on the homepage. Every published post is listed on /writing. */
@@ -42,6 +44,10 @@ function read(folder: string, file: string): Post {
   if (Number.isNaN(real.getTime()) || real.toISOString().slice(0, 10) !== date) {
     throw new Error(`${file}: write a real date like 2027-01-31.`);
   }
+  const time = settings.get("time") ?? "";
+  if (time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+    throw new Error(`${file}: write the time like 21:05.`);
+  }
   if (!/^[a-z0-9-]+\.md$/.test(file)) {
     throw new Error(`${file}: use only small letters, numbers and dashes in the file name. It becomes the address.`);
   }
@@ -52,6 +58,7 @@ function read(folder: string, file: string): Post {
     slug: file.replace(/\.md$/, ""),
     title: need("title"),
     date,
+    time,
     topic: need("topic"),
     summary: need("summary"),
     home: settings.get("home") !== "no",

@@ -68,7 +68,10 @@ function Article({ post }: { post: Post }) {
       <article>
         <h1 className="wtitle">{post.title}</h1>
         <p className="wmeta">
-          <time dateTime={post.date}>{longDate(post.date)}</time>
+          <time dateTime={post.time ? `${post.date}T${post.time}` : post.date}>
+            {longDate(post.date)}
+            {post.time && `, ${post.time}`}
+          </time>
           <span>{post.topic}</span>
           {post.draft && <span className="wdraft">Draft</span>}
         </p>
