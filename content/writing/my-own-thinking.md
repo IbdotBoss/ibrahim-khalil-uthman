@@ -1,9 +1,7 @@
 ---
 title: How do we use AI without handing over our thinking?
 date: 2027-01-01
-time: 13:31
-topic: Agents
-summary: Understanding the work AI does for you.
+topic: Artificial Intelligence
 home: yes
 ---
 
@@ -25,7 +23,7 @@ The talk opens with a workday where AI sums up the inbox, answers the emails and
 
 Sarkar's answer is that AI should challenge you, not just obey you. In his team's prototype, you still read the parts that matter and build your own outline. The AI raises objections and suggests other options instead of finishing your argument for you.
 
-## Ask your AI
+## Something to try
 
 A comment under the video suggests this:
 
@@ -41,14 +39,15 @@ It's worth asking whatever chatbot or agent you use, and seeing what it says. Th
 
 I wouldn't say these rules have changed things much. Understanding takes a deliberate effort, and these models are trained to be helpful, which usually means doing the thinking for you. An instruction file pushes against that, but only a little.
 
-There's something funny about this when you pay for usage. Every message you send is a choice between understanding what was just done and moving on to the next task. The second one always feels more productive. And the tool usually suggests what to do next, so you often aren't even deciding. You just say yes to whatever it offers. That's why I think understanding has to be intentional. Nothing in the setup pushes you towards it. Maybe that needs models trained differently, or it goes back to pretraining, or to the interfaces we use them through.
+There's something funny about this when you pay for usage. Every message you send is a choice between understanding what was just done and moving on to the next task. The second one always feels more productive. And the tool usually suggests what to do next, so you often aren't even deciding. You just say yes to whatever it offers. That's why I think understanding has to be intentional. The tools are built to keep you moving, not to make you stop and understand. Changing that might take models trained differently, or just better interfaces for thinking with machines.
 
 The idea of people and computers thinking together isn't new. In 1960, J. C. R. Licklider described [man-computer symbiosis](https://groups.csail.mit.edu/medg/people/psz/Licklider.html), where people set the goals, ask the questions and judge the results, and computers do the routine work. With today's tools it often runs the other way. The AI suggests the next step, and we approve it.
 
 Sarkar closes his talk with a question that still seems like the right one. Would you rather have a tool that thinks for you, or one that makes you think?
 
-Or, as [kache put it](https://x.com/yacineMTB/status/2018886083120153046):
+Or, as [kache](https://x.com/yacineMTB/status/2018886083120153046) put it:
 
 ![kache's post from 4 February 2026. "you can outsource your thinking but you cannot outsource your understanding".](/writing/kache-outsource-understanding.jpg)
 
-🥂 to anyone putting in the effort to understand.
+🥂to anyone putting in the effort to understand\
+ツ

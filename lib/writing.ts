@@ -60,7 +60,7 @@ function read(folder: string, file: string): Post {
     date,
     time,
     topic: need("topic"),
-    summary: need("summary"),
+    summary: settings.get("summary") ?? "",
     home: settings.get("home") !== "no",
     draft: folder === DRAFTS,
     html: marked.parse(body, { async: false }),
