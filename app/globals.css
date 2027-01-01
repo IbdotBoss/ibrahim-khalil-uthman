@@ -1,5 +1,4 @@
-/* The desk is the blue of the Mr. Faaja banner turned up, and the panel is the banner's yellow.
-   The U in the name is the only green. */
+/* The desk is the blue of the Mr. Faaja banner turned up, and the panel is the banner's yellow. */
 :root {
   --desk: #5bb0ea;
   --page: #ffffff;
@@ -9,7 +8,6 @@
   --yellow: #ffd91f;
   --red: #c8102a;
   --purple: #4a2583;
-  --mark: #62d84e;
 
   --shout: var(--font-shout), Impact, sans-serif;
   --text: var(--font-text), "Helvetica Neue", Arial, sans-serif;
@@ -162,10 +160,6 @@ button {
   text-decoration: none;
 }
 
-.mark {
-  color: var(--mark);
-}
-
 /* the desk */
 
 .desk {
@@ -210,7 +204,6 @@ button {
 
 .icons .blogicon {
   padding: 10px 8px;
-  background: #ffffff;
   transform: rotate(-4deg);
 }
 
@@ -262,6 +255,8 @@ button {
 /* the first panel on the home page */
 
 .hero {
+  --shout-size: clamp(52px, 10.4vw, 104px);
+  container-type: inline-size;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 290px;
@@ -282,7 +277,7 @@ button {
 
 .hero h1 {
   grid-column: 1 / -1;
-  font-size: clamp(52px, 10.4vw, 104px);
+  font-size: var(--shout-size);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
@@ -297,7 +292,6 @@ button {
 }
 
 .me {
-  position: relative;
   align-self: end;
   margin-top: -150px;
 }
@@ -306,15 +300,16 @@ button {
   width: 290px;
 }
 
+/* It hangs over the photo, in the space the big words leave beside them. */
 .nameplate {
   position: absolute;
-  left: -18px;
-  bottom: 14px;
+  top: 124px;
+  right: 24px;
   z-index: 2;
 }
 
 .nameplate img {
-  width: 210px;
+  width: clamp(90px, calc(100cqw - 4.55 * var(--shout-size) - 88px), 210px);
   transform: rotate(-6deg);
 }
 
@@ -622,14 +617,6 @@ button {
   .me > img {
     width: 240px;
   }
-
-  .nameplate {
-    left: 4px;
-  }
-
-  .nameplate img {
-    width: 190px;
-  }
 }
 
 /* Phone: the icons sit in one row on top, the way they do on a phone. */
@@ -716,9 +703,16 @@ button {
     width: 100%;
   }
 
+  /* It hangs above the photo, beside the last line of text, which leaves it room. */
   .nameplate {
-    left: 6px;
-    bottom: 2px;
+    top: auto;
+    right: auto;
+    left: 2px;
+    bottom: 168px;
+  }
+
+  .herotext p:has(+ .go) {
+    padding-right: 124px;
   }
 
   .nameplate img {

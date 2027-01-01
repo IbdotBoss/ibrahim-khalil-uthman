@@ -24,7 +24,6 @@ export type Application = {
 
 export const profile = {
   name: "Ibrahim Khalil Uthman",
-  greenIndex: 15,
   timezone: "Europe/London",
 };
 

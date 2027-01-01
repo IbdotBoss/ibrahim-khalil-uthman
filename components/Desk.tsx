@@ -22,7 +22,6 @@ export const CLOSE_TO_HOME = { href: "/", label: "Close and go home" };
 
 /** Every page: the bar on top, the things on the desk, and one window. */
 export default function Desk({ title, here, close, stickers, note, children }: Props) {
-  const { name, greenIndex: g } = profile;
   const current = (page: Props["here"]) => (here === page ? "page" : undefined);
   return (
     <>
@@ -31,9 +30,7 @@ export default function Desk({ title, here, close, stickers, note, children }: P
       </a>
       <header className="bar">
         <Link className="wordmark" href="/">
-          {name.slice(0, g)}
-          <span className="mark">{name.slice(g, g + 1)}</span>
-          {name.slice(g + 1)}
+          {profile.name}
         </Link>
         <Clock />
       </header>
