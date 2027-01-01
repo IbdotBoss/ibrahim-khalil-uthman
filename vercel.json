@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/blog/my-own-thinking", "destination": "/blog/ai-without-handing-over-our-thinking", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/cad-quiz", "destination": "https://ibdotboss.github.io/cad-quiz/" },
     { "source": "/cad-quiz/:path*", "destination": "https://ibdotboss.github.io/cad-quiz/:path*" },
