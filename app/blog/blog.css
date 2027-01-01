@@ -76,3 +76,13 @@
   line-height: 1.5;
   background: #eef2f4;
 }
+
+/* The closing line of a post stays on one line on a phone, with its mark centred under it. */
+.body .cheers {
+  white-space: nowrap;
+  font-size: min(1em, calc((100vw - 64px) / 22.8));
+}
+
+.body .smile {
+  text-align: center;
+}

@@ -49,5 +49,5 @@ Or, as [kache](https://x.com/yacineMTB/status/2018886083120153046) put it:
 
 ![kache's post from 4 February 2026. "you can outsource your thinking but you cannot outsource your understanding".](/writing/kache-outsource-understanding.jpg)
 
-🥂to anyone putting in the effort to understand\
-ツ
+<p class="cheers">🥂to anyone putting in the effort to understand</p>
+<p class="smile">ツ</p>
